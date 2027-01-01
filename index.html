@@ -618,7 +618,178 @@
       user-select: none;
     }
 
-    /* ===== 占位工具面板（时间戳转换 / Mock 造数） ===== */
+    /* ===== 时间戳转换 ===== */
+    .ts-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ts-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .ts-card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .ts-card-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .ts-now-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .ts-value-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+      background-color: var(--bg-input);
+    }
+
+    .ts-value-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ts-value-label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .ts-now-value {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.4px;
+      word-break: break-all;
+    }
+
+    .ts-form-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ts-text-input {
+      flex: 1 1 280px;
+      min-width: 220px;
+      height: 36px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ts-text-input::placeholder {
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+
+    .ts-text-input:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.15);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12.5px;
+    }
+
+    .ts-result-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+      background-color: var(--bg-input);
+    }
+
+    .ts-result-main {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ts-result-caption {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .ts-result-value {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+
+    .ts-result-value:empty::before {
+      content: attr(data-placeholder);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    .ts-unit-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .ts-unit-badge[hidden] {
+      display: none;
+    }
+
+    .ts-out-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    /* ===== 占位工具面板（Mock 造数） ===== */
     .placeholder-box {
       padding: 64px 24px;
       text-align: center;
@@ -631,7 +802,9 @@
     }
 
     @media (max-width: 960px) {
-      .json-split-grid {
+      .json-split-grid,
+      .ts-now-grid,
+      .ts-out-grid {
         grid-template-columns: 1fr;
       }
 
@@ -769,14 +942,111 @@
         </div>
       </section>
 
-      <!-- 工具二：时间戳转换（第一轮占位） -->
+      <!-- 工具二：时间戳转换 -->
       <section class="tool-panel" id="ts-panel" aria-label="时间戳转换">
         <header class="panel-header">
           <h2 class="panel-title">时间戳转换</h2>
-          <p class="panel-desc">本地秒/毫秒时间戳与日期时间互转。</p>
+          <p class="panel-desc">本地秒/毫秒时间戳与日期时间互转，全程在浏览器本地计算。</p>
         </header>
-        <div class="panel-card">
-          <div class="placeholder-box" id="ts-placeholder">待开发</div>
+
+        <div class="ts-stack">
+          <!-- 1. 当前时间戳 -->
+          <div class="panel-card">
+            <div class="ts-card-header">
+              <h3 class="ts-card-title">当前时间戳</h3>
+              <span class="ts-card-hint">每秒自动刷新</span>
+            </div>
+            <div class="ts-now-grid">
+              <div class="ts-value-card">
+                <div class="ts-value-meta">
+                  <span class="ts-value-label">当前秒级（10 位）</span>
+                  <output class="ts-now-value" id="ts-now-sec"></output>
+                </div>
+                <button type="button" class="btn btn-sm" id="ts-btn-copy-now-sec">复制</button>
+              </div>
+              <div class="ts-value-card">
+                <div class="ts-value-meta">
+                  <span class="ts-value-label">当前毫秒级（13 位）</span>
+                  <output class="ts-now-value" id="ts-now-ms"></output>
+                </div>
+                <button type="button" class="btn btn-sm" id="ts-btn-copy-now-ms">复制</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. 时间戳 → 日期 -->
+          <div class="panel-card">
+            <div class="ts-card-header">
+              <h3 class="ts-card-title">时间戳 → 日期</h3>
+              <span class="ts-card-hint">自动识别 10 位（秒）/ 13 位（毫秒）· 本地时区输出</span>
+            </div>
+            <div class="ts-form-row">
+              <input
+                type="text"
+                class="ts-text-input"
+                id="ts-input"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="输入时间戳"
+                placeholder="输入 10 位（秒）或 13 位（毫秒）时间戳，如 1700000000"
+              >
+              <button type="button" class="btn btn-primary" id="ts-btn-to-date">转换</button>
+              <button type="button" class="btn btn-sm" id="ts-btn-fill-now">填入当前时间戳</button>
+            </div>
+
+            <div class="ts-result-row">
+              <div class="ts-result-main">
+                <span class="ts-result-caption">本地日期时间：</span>
+                <output class="ts-result-value" id="ts-date-output" data-placeholder="等待转换..."></output>
+                <span class="ts-unit-badge" id="ts-unit-badge" hidden></span>
+              </div>
+              <button type="button" class="btn btn-sm" id="ts-btn-copy-date">复制</button>
+            </div>
+
+            <div class="status-bar" id="ts-to-date-status" role="status" aria-live="polite">
+              就绪：输入 10 位（秒）或 13 位（毫秒）时间戳后点击「转换」。
+            </div>
+          </div>
+
+          <!-- 3. 日期 → 时间戳 -->
+          <div class="panel-card">
+            <div class="ts-card-header">
+              <h3 class="ts-card-title">日期 → 时间戳</h3>
+              <span class="ts-card-hint">按本地时区解析 · 精确到秒</span>
+            </div>
+            <div class="ts-form-row">
+              <input
+                type="datetime-local"
+                step="1"
+                class="ts-text-input"
+                id="ts-datetime-input"
+                aria-label="选择或输入日期时间"
+              >
+              <button type="button" class="btn btn-primary" id="ts-btn-to-ts">转换</button>
+              <button type="button" class="btn btn-sm" id="ts-btn-fill-datetime">填入当前时间</button>
+            </div>
+
+            <div class="ts-out-grid">
+              <div class="ts-result-row">
+                <div class="ts-result-main">
+                  <span class="ts-result-caption">秒级（s）：</span>
+                  <output class="ts-result-value" id="ts-out-sec" data-placeholder="等待转换..."></output>
+                </div>
+                <button type="button" class="btn btn-sm" id="ts-btn-copy-out-sec">复制</button>
+              </div>
+              <div class="ts-result-row">
+                <div class="ts-result-main">
+                  <span class="ts-result-caption">毫秒级（ms）：</span>
+                  <output class="ts-result-value" id="ts-out-ms" data-placeholder="等待转换..."></output>
+                </div>
+                <button type="button" class="btn btn-sm" id="ts-btn-copy-out-ms">复制</button>
+              </div>
+            </div>
+
+            <div class="status-bar" id="ts-to-ts-status" role="status" aria-live="polite">
+              就绪：选择或输入本地日期时间后点击「转换」。
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1539,7 +1809,292 @@
         setStatus(jsonDiffStatus, 'idle', '已清空，可粘贴新的 JSON A 与 JSON B。');
       });
 
-      /* ===== 时间戳转换（占位，第二轮实现） ===== */
+      /* ===== 时间戳转换 ===== */
+      const tsNowSec = document.getElementById('ts-now-sec');
+      const tsNowMs = document.getElementById('ts-now-ms');
+      const tsBtnCopyNowSec = document.getElementById('ts-btn-copy-now-sec');
+      const tsBtnCopyNowMs = document.getElementById('ts-btn-copy-now-ms');
+
+      const tsInput = document.getElementById('ts-input');
+      const tsBtnToDate = document.getElementById('ts-btn-to-date');
+      const tsBtnFillNow = document.getElementById('ts-btn-fill-now');
+      const tsDateOutput = document.getElementById('ts-date-output');
+      const tsUnitBadge = document.getElementById('ts-unit-badge');
+      const tsBtnCopyDate = document.getElementById('ts-btn-copy-date');
+      const tsToDateStatus = document.getElementById('ts-to-date-status');
+
+      const tsDatetimeInput = document.getElementById('ts-datetime-input');
+      const tsBtnToTs = document.getElementById('ts-btn-to-ts');
+      const tsBtnFillDatetime = document.getElementById('ts-btn-fill-datetime');
+      const tsOutSec = document.getElementById('ts-out-sec');
+      const tsOutMs = document.getElementById('ts-out-ms');
+      const tsBtnCopyOutSec = document.getElementById('ts-btn-copy-out-sec');
+      const tsBtnCopyOutMs = document.getElementById('ts-btn-copy-out-ms');
+      const tsToTsStatus = document.getElementById('ts-to-ts-status');
+
+      /**
+       * 数字补零为两位字符串
+       */
+      function pad2Digits(num) {
+        return num < 10 ? '0' + num : String(num);
+      }
+
+      /**
+       * 将 Date 格式化为本地时区 YYYY-MM-DD HH:mm:ss（用于结果展示）或 YYYY-MM-DDTHH:mm:ss（用于 datetime-local）
+       */
+      function formatLocalDate(date, separator) {
+        const sep = separator || ' ';
+        const y = date.getFullYear();
+        const m = pad2Digits(date.getMonth() + 1);
+        const d = pad2Digits(date.getDate());
+        const hh = pad2Digits(date.getHours());
+        const mm = pad2Digits(date.getMinutes());
+        const ss = pad2Digits(date.getSeconds());
+        return y + '-' + m + '-' + d + sep + hh + ':' + mm + ':' + ss;
+      }
+
+      /**
+       * 刷新顶部当前秒级与毫秒级时间戳
+       */
+      function refreshCurrentTimestamps() {
+        const nowMs = Date.now();
+        const nowSec = Math.floor(nowMs / 1000);
+        tsNowSec.textContent = String(nowSec);
+        tsNowMs.textContent = String(nowMs);
+      }
+
+      refreshCurrentTimestamps();
+      setInterval(refreshCurrentTimestamps, 1000);
+
+      /**
+       * 通用复制辅助：内容为空时给出提示，非空时复制并弹 toast
+       */
+      function copyTimestampValue(valueText, statusEl, emptyHint) {
+        if (!valueText) {
+          if (statusEl && emptyHint) {
+            setStatus(statusEl, 'info', emptyHint);
+          }
+          return;
+        }
+        copyText(valueText)
+          .then(function () {
+            showToast('已复制到剪贴板');
+          })
+          .catch(function () {
+            if (statusEl) {
+              setStatus(statusEl, 'error', '复制失败，请手动选中结果后按 Ctrl+C 复制');
+            }
+          });
+      }
+
+      tsBtnCopyNowSec.addEventListener('click', function () {
+        copyTimestampValue(tsNowSec.textContent, null, '');
+      });
+
+      tsBtnCopyNowMs.addEventListener('click', function () {
+        copyTimestampValue(tsNowMs.textContent, null, '');
+      });
+
+      /**
+       * 清空「时间戳 → 日期」输出区，避免非法输入时残留旧结果
+       */
+      function clearTsToDateOutput() {
+        tsDateOutput.textContent = '';
+        tsUnitBadge.textContent = '';
+        tsUnitBadge.hidden = true;
+      }
+
+      /**
+       * 执行「时间戳 → 日期」转换：忽略首尾空格，仅接受 10 位（秒）或 13 位（毫秒）纯数字
+       */
+      function convertTimestampToDate() {
+        const trimmed = tsInput.value.trim();
+
+        if (!trimmed) {
+          clearTsToDateOutput();
+          setStatus(tsToDateStatus, 'info', '请先输入时间戳');
+          return;
+        }
+
+        if (/^[+-]?\d+\.\d*$/.test(trimmed) || (trimmed.indexOf('.') !== -1 && !/[^\d.+-]/.test(trimmed))) {
+          clearTsToDateOutput();
+          setStatus(tsToDateStatus, 'error', '时间戳格式错误：不能包含小数点，请输入 10 位（秒）或 13 位（毫秒）纯数字整数');
+          return;
+        }
+
+        if (/^-\d+$/.test(trimmed)) {
+          clearTsToDateOutput();
+          setStatus(tsToDateStatus, 'error', '时间戳格式错误：不支持负数，请输入 10 位（秒）或 13 位（毫秒）正整数');
+          return;
+        }
+
+        if (!/^\d+$/.test(trimmed)) {
+          clearTsToDateOutput();
+          setStatus(tsToDateStatus, 'error', '时间戳格式错误：包含非数字字符，请输入 10 位（秒）或 13 位（毫秒）纯数字');
+          return;
+        }
+
+        if (trimmed.length !== 10 && trimmed.length !== 13) {
+          clearTsToDateOutput();
+          setStatus(
+            tsToDateStatus,
+            'error',
+            '时间戳位数错误：当前为 ' + trimmed.length + ' 位，仅支持 10 位（秒）或 13 位（毫秒）'
+          );
+          return;
+        }
+
+        const isSeconds = trimmed.length === 10;
+        const msValue = isSeconds ? Number(trimmed) * 1000 : Number(trimmed);
+        const dateObj = new Date(msValue);
+
+        if (Number.isNaN(dateObj.getTime())) {
+          clearTsToDateOutput();
+          setStatus(tsToDateStatus, 'error', '时间戳超出可转换的日期范围');
+          return;
+        }
+
+        const unitName = isSeconds ? '秒' : '毫秒';
+        const formatted = formatLocalDate(dateObj, ' ');
+        tsDateOutput.textContent = formatted;
+        tsUnitBadge.textContent = '识别为：' + unitName;
+        tsUnitBadge.hidden = false;
+        setStatus(
+          tsToDateStatus,
+          'success',
+          '转换成功 · 已自动识别为' + unitName + '（' + trimmed.length + ' 位）'
+        );
+      }
+
+      tsBtnToDate.addEventListener('click', convertTimestampToDate);
+
+      tsInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          convertTimestampToDate();
+        }
+      });
+
+      tsBtnFillNow.addEventListener('click', function () {
+        tsInput.value = String(Math.floor(Date.now() / 1000));
+        setStatus(tsToDateStatus, 'info', '已填入当前秒级时间戳，点击「转换」查看结果。');
+      });
+
+      tsBtnCopyDate.addEventListener('click', function () {
+        copyTimestampValue(tsDateOutput.textContent, tsToDateStatus, '暂无可复制的转换结果，请先输入时间戳并点击「转换」');
+      });
+
+      /**
+       * 解析本地日期时间文本（兼容 YYYY-MM-DDTHH:mm[:ss] 与 YYYY-MM-DD HH:mm[:ss]）
+       */
+      function parseLocalDateTimeString(raw) {
+        const match = raw
+          .trim()
+          .match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})[T\s](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?$/);
+        if (!match) {
+          return null;
+        }
+        const year = Number(match[1]);
+        const month = Number(match[2]);
+        const day = Number(match[3]);
+        const hour = Number(match[4]);
+        const minute = Number(match[5]);
+        const second = match[6] !== undefined ? Number(match[6]) : 0;
+
+        if (
+          month < 1 ||
+          month > 12 ||
+          day < 1 ||
+          day > 31 ||
+          hour > 23 ||
+          minute > 59 ||
+          second > 59
+        ) {
+          return null;
+        }
+
+        const date = new Date(year, month - 1, day, hour, minute, second, 0);
+        // 校验年月日未发生溢出（例如 2 月 30 日自动进位）
+        if (
+          date.getFullYear() !== year ||
+          date.getMonth() !== month - 1 ||
+          date.getDate() !== day
+        ) {
+          return null;
+        }
+        return date;
+      }
+
+      function clearDateToTsOutput() {
+        tsOutSec.textContent = '';
+        tsOutMs.textContent = '';
+      }
+
+      /**
+       * 执行「日期 → 时间戳」转换，按本地时区输出秒级与毫秒级时间戳
+       */
+      function convertDateToTimestamp() {
+        const raw = tsDatetimeInput.value.trim();
+
+        if (!raw) {
+          clearDateToTsOutput();
+          if (tsDatetimeInput.validity && tsDatetimeInput.validity.badInput) {
+            setStatus(tsToTsStatus, 'error', '输入的日期时间不完整或不存在，请检查年月日与时分秒');
+          } else {
+            setStatus(tsToTsStatus, 'info', '请先选择或输入日期时间');
+          }
+          return;
+        }
+
+        const parsedDate = parseLocalDateTimeString(raw);
+        if (!parsedDate || Number.isNaN(parsedDate.getTime())) {
+          clearDateToTsOutput();
+          setStatus(tsToTsStatus, 'error', '日期时间格式无效，请重新选择有效的本地日期时间');
+          return;
+        }
+
+        const ms = parsedDate.getTime();
+        const sec = Math.floor(ms / 1000);
+        tsOutSec.textContent = String(sec);
+        tsOutMs.textContent = String(ms);
+        setStatus(
+          tsToTsStatus,
+          'success',
+          '转换成功 · 本地时间 ' + formatLocalDate(parsedDate, ' ')
+        );
+      }
+
+      tsBtnToTs.addEventListener('click', convertDateToTimestamp);
+
+      tsDatetimeInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          convertDateToTimestamp();
+        }
+      });
+
+      // 支持直接粘贴 "YYYY-MM-DD HH:mm:ss" 文本到 datetime-local 输入框
+      tsDatetimeInput.addEventListener('paste', function (event) {
+        const pasted = event.clipboardData ? event.clipboardData.getData('text') : '';
+        const parsed = parseLocalDateTimeString(pasted);
+        if (parsed) {
+          event.preventDefault();
+          tsDatetimeInput.value = formatLocalDate(parsed, 'T');
+        }
+      });
+
+      tsBtnFillDatetime.addEventListener('click', function () {
+        tsDatetimeInput.value = formatLocalDate(new Date(), 'T');
+        setStatus(tsToTsStatus, 'info', '已填入当前本地时间，点击「转换」计算时间戳。');
+      });
+
+      tsBtnCopyOutSec.addEventListener('click', function () {
+        copyTimestampValue(tsOutSec.textContent, tsToTsStatus, '暂无可复制的转换结果，请先选择日期时间并点击「转换」');
+      });
+
+      tsBtnCopyOutMs.addEventListener('click', function () {
+        copyTimestampValue(tsOutMs.textContent, tsToTsStatus, '暂无可复制的转换结果，请先选择日期时间并点击「转换」');
+      });
 
       /* ===== Mock 造数（占位，第三轮实现） ===== */
     })();
