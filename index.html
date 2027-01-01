@@ -789,16 +789,206 @@
       gap: 14px;
     }
 
-    /* ===== 占位工具面板（Mock 造数） ===== */
-    .placeholder-box {
-      padding: 64px 24px;
-      text-align: center;
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-md);
+    /* ===== Mock 造数 ===== */
+    .mock-config-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .mock-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+    }
+
+    .mock-row-label {
+      min-width: 74px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .mock-checks-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      flex: 1;
+    }
+
+    .mock-check-label {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .mock-check-input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .mock-check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
       background-color: var(--bg-input);
       color: var(--text-secondary);
-      font-size: 16px;
+      font-size: 13px;
       font-weight: 500;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mock-check-pill::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      border: 1px solid var(--text-muted);
+      background-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mock-check-label:hover .mock-check-pill {
+      border-color: #4b5d73;
+      color: var(--text-primary);
+    }
+
+    .mock-check-input:checked + .mock-check-pill {
+      background-color: var(--bg-active);
+      border-color: rgba(34, 211, 238, 0.45);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .mock-check-input:checked + .mock-check-pill::before {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .mock-check-input:focus-visible + .mock-check-pill {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .mock-inline-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mock-inline-field[hidden] {
+      display: none;
+    }
+
+    .mock-number-input {
+      width: 100px;
+      height: 34px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mock-table-input {
+      width: 170px;
+      height: 34px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mock-number-input:focus,
+    .mock-table-input:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.15);
+    }
+
+    .mock-field-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .mock-radio-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      padding: 3px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-default);
+      gap: 4px;
+    }
+
+    .mock-radio-label {
+      display: inline-flex;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .mock-radio-input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .mock-radio-pill {
+      padding: 5px 14px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mock-radio-label:hover .mock-radio-pill {
+      color: var(--text-primary);
+    }
+
+    .mock-radio-input:checked + .mock-radio-pill {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .mock-radio-input:focus-visible + .mock-radio-pill {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .mock-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mock-output-textarea {
+      min-height: 330px;
     }
 
     @media (max-width: 960px) {
@@ -1050,14 +1240,122 @@
         </div>
       </section>
 
-      <!-- 工具三：Mock 造数（第一轮占位） -->
+      <!-- 工具三：Mock 造数 -->
       <section class="tool-panel" id="mock-panel" aria-label="Mock 造数">
         <header class="panel-header">
           <h2 class="panel-title">Mock 造数</h2>
-          <p class="panel-desc">批量生成本地测试数据，支持 JSON / SQL / CSV 格式输出。</p>
+          <p class="panel-desc">批量生成本地测试数据，支持 JSON 数组、SQL INSERT 语句与 CSV 格式导出。</p>
         </header>
+
         <div class="panel-card">
-          <div class="placeholder-box" id="mock-placeholder">待开发</div>
+          <div class="mock-config-grid">
+            <!-- 字段勾选 -->
+            <div class="mock-row">
+              <span class="mock-row-label">生成字段</span>
+              <div class="mock-checks-wrap" id="mock-fields-group" role="group" aria-label="选择生成字段">
+                <label class="mock-check-label" for="mock-field-name">
+                  <input type="checkbox" class="mock-check-input" id="mock-field-name" value="name" checked>
+                  <span class="mock-check-pill">姓名</span>
+                </label>
+                <label class="mock-check-label" for="mock-field-phone">
+                  <input type="checkbox" class="mock-check-input" id="mock-field-phone" value="phone" checked>
+                  <span class="mock-check-pill">手机号</span>
+                </label>
+                <label class="mock-check-label" for="mock-field-email">
+                  <input type="checkbox" class="mock-check-input" id="mock-field-email" value="email" checked>
+                  <span class="mock-check-pill">邮箱</span>
+                </label>
+                <label class="mock-check-label" for="mock-field-order_no">
+                  <input type="checkbox" class="mock-check-input" id="mock-field-order_no" value="order_no">
+                  <span class="mock-check-pill">订单号</span>
+                </label>
+                <label class="mock-check-label" for="mock-field-uuid">
+                  <input type="checkbox" class="mock-check-input" id="mock-field-uuid" value="uuid">
+                  <span class="mock-check-pill">UUID</span>
+                </label>
+                <label class="mock-check-label" for="mock-field-age">
+                  <input type="checkbox" class="mock-check-input" id="mock-field-age" value="age">
+                  <span class="mock-check-pill">年龄</span>
+                </label>
+                <label class="mock-check-label" for="mock-field-city">
+                  <input type="checkbox" class="mock-check-input" id="mock-field-city" value="city">
+                  <span class="mock-check-pill">城市</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 生成条数与输出格式 -->
+            <div class="mock-row">
+              <label class="mock-row-label" for="mock-count">生成条数</label>
+              <div class="mock-inline-field">
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  class="mock-number-input"
+                  id="mock-count"
+                  value="10"
+                  autocomplete="off"
+                  spellcheck="false"
+                >
+                <span class="mock-field-hint">范围 1–100</span>
+              </div>
+            </div>
+
+            <div class="mock-row">
+              <span class="mock-row-label">输出格式</span>
+              <div class="mock-radio-group" role="radiogroup" aria-label="选择输出格式">
+                <label class="mock-radio-label" for="mock-format-json">
+                  <input type="radio" class="mock-radio-input" name="mock-format" id="mock-format-json" value="json" checked>
+                  <span class="mock-radio-pill">JSON 数组</span>
+                </label>
+                <label class="mock-radio-label" for="mock-format-sql">
+                  <input type="radio" class="mock-radio-input" name="mock-format" id="mock-format-sql" value="sql">
+                  <span class="mock-radio-pill">SQL INSERT</span>
+                </label>
+                <label class="mock-radio-label" for="mock-format-csv">
+                  <input type="radio" class="mock-radio-input" name="mock-format" id="mock-format-csv" value="csv">
+                  <span class="mock-radio-pill">CSV</span>
+                </label>
+              </div>
+
+              <div class="mock-inline-field" id="mock-table-wrap" hidden>
+                <label class="mock-field-hint" for="mock-table-name">表名：</label>
+                <input
+                  type="text"
+                  class="mock-table-input"
+                  id="mock-table-name"
+                  value="test_data"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="请输入表名"
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="mock-toolbar">
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary" id="mock-btn-generate">生成</button>
+              <button type="button" class="btn" id="mock-btn-regenerate">重新生成</button>
+              <button type="button" class="btn" id="mock-btn-copy">复制结果</button>
+              <button type="button" class="btn" id="mock-btn-download">下载文件</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="mock-output">生成结果（只读）</label>
+            <textarea
+              id="mock-output"
+              class="code-textarea mock-output-textarea"
+              readonly
+              spellcheck="false"
+              placeholder="点击「生成」按钮生成测试数据..."
+            ></textarea>
+          </div>
+
+          <div class="status-bar" id="mock-status" role="status" aria-live="polite">
+            就绪：选择字段、条数与输出格式后点击「生成」。
+          </div>
         </div>
       </section>
     </main>
@@ -2096,7 +2394,556 @@
         copyTimestampValue(tsOutMs.textContent, tsToTsStatus, '暂无可复制的转换结果，请先选择日期时间并点击「转换」');
       });
 
-      /* ===== Mock 造数（占位，第三轮实现） ===== */
+      /* ===== Mock 造数 ===== */
+      // 固定字段顺序：name、phone、email、order_no、uuid、age、city（与勾选先后无关）
+      const MOCK_FIELD_KEYS = ['name', 'phone', 'email', 'order_no', 'uuid', 'age', 'city'];
+
+      const mockFieldCheckboxes = MOCK_FIELD_KEYS.map(function (key) {
+        return {
+          key: key,
+          el: document.getElementById('mock-field-' + key)
+        };
+      });
+
+      const mockCountInput = document.getElementById('mock-count');
+      const mockFormatRadios = [
+        document.getElementById('mock-format-json'),
+        document.getElementById('mock-format-sql'),
+        document.getElementById('mock-format-csv')
+      ];
+      const mockTableWrap = document.getElementById('mock-table-wrap');
+      const mockTableNameInput = document.getElementById('mock-table-name');
+      const mockBtnGenerate = document.getElementById('mock-btn-generate');
+      const mockBtnRegenerate = document.getElementById('mock-btn-regenerate');
+      const mockBtnCopy = document.getElementById('mock-btn-copy');
+      const mockBtnDownload = document.getElementById('mock-btn-download');
+      const mockOutput = document.getElementById('mock-output');
+      const mockStatus = document.getElementById('mock-status');
+
+      // 常见单字姓氏与名字字库（保证生成 2–3 个汉字且自然像真名）
+      const MOCK_SURNAMES = [
+        '王', '李', '张', '刘', '陈', '杨', '赵', '黄', '周', '吴',
+        '徐', '孙', '胡', '朱', '高', '林', '何', '郭', '马', '罗',
+        '梁', '宋', '郑', '谢', '韩', '唐', '冯', '于', '董', '萧',
+        '程', '曹', '袁', '邓', '许', '傅', '沈', '曾', '彭', '吕'
+      ];
+
+      const MOCK_GIVEN_SINGLE = [
+        '伟', '芳', '娜', '敏', '静', '强', '磊', '洋', '勇', '杰',
+        '涛', '明', '超', '浩', '宇', '婷', '雪', '琳', '晨', '阳',
+        '欣', '悦', '博', '然', '轩', '涵', '瑞', '哲', '凯', '楠'
+      ];
+
+      const MOCK_GIVEN_FIRST = [
+        '梓', '宇', '思', '佳', '明', '雨', '俊', '晓', '雅', '文',
+        '子', '欣', '浩', '语', '天', '嘉', '梦', '志', '慧', '若'
+      ];
+
+      const MOCK_GIVEN_SECOND = [
+        '涵', '轩', '远', '琪', '哲', '桐', '杰', '峰', '静', '博',
+        '墨', '怡', '然', '嫣', '佑', '豪', '洁', '强', '敏', '宁'
+      ];
+
+      // 拼音音节与常见邮箱域名（用于构造自然且合法的邮箱）
+      const MOCK_PINYIN_PREFIX = [
+        'wang', 'li', 'zhang', 'liu', 'chen', 'yang', 'zhao', 'huang', 'zhou', 'wu',
+        'xu', 'sun', 'hu', 'zhu', 'gao', 'lin', 'he', 'guo', 'ma', 'luo',
+        'liang', 'song', 'zheng', 'xie', 'han', 'tang', 'feng', 'cheng', 'cao', 'deng'
+      ];
+
+      const MOCK_PINYIN_SUFFIX = [
+        'wei', 'ming', 'jie', 'hao', 'ting', 'na', 'min', 'jing', 'lei', 'yang',
+        'xin', 'bo', 'yu', 'chen', 'rui', 'kai', 'xue', 'lin', 'yan', 'jun',
+        'feng', 'peng', 'tao', 'chao', 'ran', 'xuan', 'han', 'zhe', 'qi', 'ning'
+      ];
+
+      const MOCK_EMAIL_DOMAINS = [
+        'qq.com',
+        '163.com',
+        'gmail.com',
+        'example.com',
+        '126.com',
+        'outlook.com'
+      ];
+
+      // 常见城市列表（包含成都）
+      const MOCK_CITIES = [
+        '北京', '上海', '广州', '深圳', '成都', '杭州', '重庆', '武汉',
+        '西安', '苏州', '南京', '天津', '长沙', '郑州', '青岛', '厦门',
+        '宁波', '合肥'
+      ];
+
+      let mockLastRows = null;
+      let mockLastFields = null;
+
+      /**
+       * 生成 [0, maxExclusive) 范围内的随机整数
+       */
+      function randomInt(maxExclusive) {
+        return Math.floor(Math.random() * maxExclusive);
+      }
+
+      /**
+       * 从数组中随机取出一项
+       */
+      function pickRandom(list) {
+        return list[randomInt(list.length)];
+      }
+
+      /**
+       * 姓名规则：常见姓氏 + 1~2 字名字（总长 2–3 个汉字）
+       */
+      function generateMockName() {
+        const surname = pickRandom(MOCK_SURNAMES);
+        if (randomInt(2) === 0) {
+          return surname + pickRandom(MOCK_GIVEN_SINGLE);
+        }
+        return surname + pickRandom(MOCK_GIVEN_FIRST) + pickRandom(MOCK_GIVEN_SECOND);
+      }
+
+      /**
+       * 手机号规则：1 开头 11 位，第二位 3–9，同批次内去重
+       */
+      function generateUniquePhone(usedSet) {
+        while (true) {
+          let phone = '1' + String(3 + randomInt(7));
+          for (let i = 0; i < 9; i += 1) {
+            phone += String(randomInt(10));
+          }
+          if (!usedSet.has(phone)) {
+            usedSet.add(phone);
+            return phone;
+          }
+        }
+      }
+
+      /**
+       * 邮箱规则：拼音字母数字组合 + 常见域名后缀，同批次内去重
+       */
+      function generateUniqueEmail(usedSet) {
+        while (true) {
+          const digitsLen = 2 + randomInt(3);
+          let digits = '';
+          for (let i = 0; i < digitsLen; i += 1) {
+            digits += String(randomInt(10));
+          }
+          const localPart = pickRandom(MOCK_PINYIN_PREFIX) + pickRandom(MOCK_PINYIN_SUFFIX) + digits;
+          const email = localPart + '@' + pickRandom(MOCK_EMAIL_DOMAINS);
+          if (!usedSet.has(email)) {
+            usedSet.add(email);
+            return email;
+          }
+        }
+      }
+
+      /**
+       * 获取本地日期前缀 yyyyMMdd
+       */
+      function getLocalYyyyMmDd() {
+        const now = new Date();
+        const y = String(now.getFullYear());
+        const m = pad2Digits(now.getMonth() + 1);
+        const d = pad2Digits(now.getDate());
+        return y + m + d;
+      }
+
+      /**
+       * 订单号规则：yyyyMMdd 日期 + 8 位随机数字（满足至少 6 位随机数字），同批次内去重
+       */
+      function generateUniqueOrderNo(datePrefix, usedSet) {
+        while (true) {
+          let randDigits = '';
+          for (let i = 0; i < 8; i += 1) {
+            randDigits += String(randomInt(10));
+          }
+          const orderNo = datePrefix + randDigits;
+          if (!usedSet.has(orderNo)) {
+            usedSet.add(orderNo);
+            return orderNo;
+          }
+        }
+      }
+
+      /**
+       * UUID 规则：标准 v4 格式（版本号位为 4，变体位为 8/9/a/b），同批次内去重
+       */
+      function generateUniqueUuidV4(usedSet) {
+        const hexTable = '0123456789abcdef';
+        while (true) {
+          const bytes = new Uint8Array(16);
+          if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+            crypto.getRandomValues(bytes);
+          } else {
+            for (let i = 0; i < 16; i += 1) {
+              bytes[i] = randomInt(256);
+            }
+          }
+          // 设置第 7 字节高 4 位为 0100（v4），第 9 字节高 2 位为 10（8/9/a/b）
+          bytes[6] = (bytes[6] & 0x0f) | 0x40;
+          bytes[8] = (bytes[8] & 0x3f) | 0x80;
+
+          let uuid = '';
+          for (let i = 0; i < 16; i += 1) {
+            const b = bytes[i];
+            uuid += hexTable[(b >> 4) & 0x0f] + hexTable[b & 0x0f];
+            if (i === 3 || i === 5 || i === 7 || i === 9) {
+              uuid += '-';
+            }
+          }
+
+          if (!usedSet.has(uuid)) {
+            usedSet.add(uuid);
+            return uuid;
+          }
+        }
+      }
+
+      /**
+       * 按固定顺序返回当前已勾选的英文字段名数组
+       */
+      function getSelectedMockFields() {
+        const selected = [];
+        for (let i = 0; i < mockFieldCheckboxes.length; i += 1) {
+          if (mockFieldCheckboxes[i].el.checked) {
+            selected.push(mockFieldCheckboxes[i].key);
+          }
+        }
+        return selected;
+      }
+
+      /**
+       * 获取当前选中的输出格式（json / sql / csv）
+       */
+      function getSelectedMockFormat() {
+        for (let i = 0; i < mockFormatRadios.length; i += 1) {
+          if (mockFormatRadios[i].checked) {
+            return mockFormatRadios[i].value;
+          }
+        }
+        return 'json';
+      }
+
+      /**
+       * 批量构造原始数据对象数组，保证同批次手机号、邮箱、订单号、UUID 不重复
+       */
+      function buildMockRecords(count, fields) {
+        const usedPhones = new Set();
+        const usedEmails = new Set();
+        const usedOrderNos = new Set();
+        const usedUuids = new Set();
+        const datePrefix = getLocalYyyyMmDd();
+
+        const records = [];
+        for (let r = 0; r < count; r += 1) {
+          const row = {};
+          for (let f = 0; f < fields.length; f += 1) {
+            const key = fields[f];
+            if (key === 'name') {
+              row.name = generateMockName();
+            } else if (key === 'phone') {
+              row.phone = generateUniquePhone(usedPhones);
+            } else if (key === 'email') {
+              row.email = generateUniqueEmail(usedEmails);
+            } else if (key === 'order_no') {
+              row.order_no = generateUniqueOrderNo(datePrefix, usedOrderNos);
+            } else if (key === 'uuid') {
+              row.uuid = generateUniqueUuidV4(usedUuids);
+            } else if (key === 'age') {
+              row.age = 18 + randomInt(43);
+            } else if (key === 'city') {
+              row.city = pickRandom(MOCK_CITIES);
+            }
+          }
+          records.push(row);
+        }
+        return records;
+      }
+
+      /**
+       * SQL 单值格式化：age 输出纯数字不加引号，字符串用单引号包裹并转义内部单引号为两个单引号
+       */
+      function formatSqlLiteral(fieldKey, value) {
+        if (fieldKey === 'age' && typeof value === 'number') {
+          return String(value);
+        }
+        return "'" + String(value).replace(/'/g, "''") + "'";
+      }
+
+      /**
+       * CSV 单元格转义：含逗号、双引号或换行时用双引号包裹并将内部双引号转义为两个双引号
+       */
+      function formatCsvCell(value) {
+        const str = String(value);
+        if (/[",\r\n]/.test(str)) {
+          return '"' + str.replace(/"/g, '""') + '"';
+        }
+        return str;
+      }
+
+      /**
+       * 将记录数组按指定格式（json / sql / csv）序列化为字符串
+       */
+      function serializeMockRecords(records, fields, format, tableName) {
+        if (format === 'json') {
+          return JSON.stringify(records, null, 2);
+        }
+
+        if (format === 'sql') {
+          const tuples = records.map(function (row) {
+            const literals = fields.map(function (key) {
+              return formatSqlLiteral(key, row[key]);
+            });
+            return '  (' + literals.join(', ') + ')';
+          });
+          return (
+            'INSERT INTO ' +
+            tableName +
+            ' (' +
+            fields.join(', ') +
+            ') VALUES\n' +
+            tuples.join(',\n') +
+            ';'
+          );
+        }
+
+        // CSV：首行英文表头，之后每行一条记录，末尾不加多余空行
+        const lines = [fields.join(',')];
+        for (let i = 0; i < records.length; i += 1) {
+          const row = records[i];
+          const cells = fields.map(function (key) {
+            return formatCsvCell(row[key]);
+          });
+          lines.push(cells.join(','));
+        }
+        return lines.join('\n');
+      }
+
+      function isSameFieldList(listA, listB) {
+        if (!listA || !listB || listA.length !== listB.length) {
+          return false;
+        }
+        for (let i = 0; i < listA.length; i += 1) {
+          if (listA[i] !== listB[i]) {
+            return false;
+          }
+        }
+        return true;
+      }
+
+      /**
+       * 同步 SQL 表名输入框的显隐状态；若已有当前字段对应的生成结果则即时联动刷新输出格式
+       */
+      function handleMockFormatOrTableUpdate() {
+        const format = getSelectedMockFormat();
+        mockTableWrap.hidden = format !== 'sql';
+
+        const currentFields = getSelectedMockFields();
+        if (!mockLastRows || !isSameFieldList(currentFields, mockLastFields)) {
+          return;
+        }
+
+        const tableName = mockTableNameInput.value.trim();
+        if (format === 'sql' && !tableName) {
+          mockOutput.value = '';
+          setStatus(mockStatus, 'error', 'SQL 表名不能为空，请填写表名后再生成');
+          return;
+        }
+
+        mockOutput.value = serializeMockRecords(mockLastRows, mockLastFields, format, tableName);
+        const formatLabel = format === 'json' ? 'JSON' : format === 'sql' ? 'SQL' : 'CSV';
+        setStatus(
+          mockStatus,
+          'success',
+          '已切换为 ' + formatLabel + ' 格式 · 共 ' + mockLastRows.length + ' 条数据'
+        );
+      }
+
+      mockFormatRadios.forEach(function (radio) {
+        radio.addEventListener('change', handleMockFormatOrTableUpdate);
+      });
+
+      mockTableNameInput.addEventListener('input', function () {
+        if (getSelectedMockFormat() === 'sql') {
+          handleMockFormatOrTableUpdate();
+        }
+      });
+
+      /**
+       * 校验配置并执行新一批随机造数
+       */
+      function runMockGeneration(ensureDifferentFromPrevious) {
+        const fields = getSelectedMockFields();
+        if (fields.length === 0) {
+          mockOutput.value = '';
+          mockLastRows = null;
+          setStatus(mockStatus, 'error', '请至少勾选一个需要生成的字段');
+          return;
+        }
+
+        const rawCount = mockCountInput.value.trim();
+        if (!rawCount) {
+          mockOutput.value = '';
+          mockLastRows = null;
+          setStatus(mockStatus, 'error', '请输入生成条数（1–100 的整数）');
+          return;
+        }
+
+        if (/^[+-]?\d+\.\d*$/.test(rawCount) || (rawCount.indexOf('.') !== -1 && !/[^\d.+-]/.test(rawCount))) {
+          mockOutput.value = '';
+          mockLastRows = null;
+          setStatus(mockStatus, 'error', '生成条数不支持小数，请输入 1–100 的整数');
+          return;
+        }
+
+        if (!/^[+-]?\d+$/.test(rawCount)) {
+          mockOutput.value = '';
+          mockLastRows = null;
+          setStatus(mockStatus, 'error', '生成条数格式错误：请输入 1–100 的纯数字整数');
+          return;
+        }
+
+        let count = Number(rawCount);
+        let clampHint = '';
+        if (count < 1) {
+          count = 1;
+          mockCountInput.value = '1';
+          clampHint = '条数小于 1，已自动修正为 1';
+        } else if (count > 100) {
+          count = 100;
+          mockCountInput.value = '100';
+          clampHint = '条数大于 100，已自动修正为 100';
+        } else {
+          mockCountInput.value = String(count);
+        }
+
+        const format = getSelectedMockFormat();
+        const tableName = mockTableNameInput.value.trim();
+        if (format === 'sql' && !tableName) {
+          mockOutput.value = '';
+          mockLastRows = null;
+          setStatus(mockStatus, 'error', 'SQL 表名不能为空，请先填写表名');
+          return;
+        }
+
+        const prevText = mockOutput.value;
+        let records = null;
+        let formatted = '';
+        const maxAttempts = ensureDifferentFromPrevious && prevText ? 6 : 1;
+
+        for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+          records = buildMockRecords(count, fields);
+          formatted = serializeMockRecords(records, fields, format, tableName);
+          if (!ensureDifferentFromPrevious || formatted !== prevText) {
+            break;
+          }
+        }
+
+        mockLastRows = records;
+        mockLastFields = fields.slice();
+        mockOutput.value = formatted;
+
+        const formatLabel = format === 'json' ? 'JSON' : format === 'sql' ? 'SQL INSERT' : 'CSV';
+        if (clampHint) {
+          setStatus(
+            mockStatus,
+            'info',
+            clampHint + ' · 已生成 ' + count + ' 条 ' + formatLabel + ' 数据'
+          );
+        } else {
+          setStatus(
+            mockStatus,
+            'success',
+            '生成成功 · 共 ' + count + ' 条 ' + formatLabel + ' 数据（' + fields.length + ' 个字段）'
+          );
+        }
+      }
+
+      mockBtnGenerate.addEventListener('click', function () {
+        runMockGeneration(false);
+      });
+
+      mockBtnRegenerate.addEventListener('click', function () {
+        runMockGeneration(true);
+      });
+
+      mockCountInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          runMockGeneration(false);
+        }
+      });
+
+      mockTableNameInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          runMockGeneration(false);
+        }
+      });
+
+      mockBtnCopy.addEventListener('click', function () {
+        if (!mockOutput.value) {
+          setStatus(mockStatus, 'info', '暂无可复制的结果，请先点击「生成」');
+          return;
+        }
+        copyText(mockOutput.value)
+          .then(function () {
+            showToast('已复制到剪贴板');
+          })
+          .catch(function () {
+            setStatus(mockStatus, 'error', '复制失败，请手动选中结果区内容后按 Ctrl+C 复制');
+          });
+      });
+
+      mockBtnDownload.addEventListener('click', function () {
+        const content = mockOutput.value;
+        if (!content) {
+          setStatus(mockStatus, 'info', '暂无可下载的结果，请先点击「生成」');
+          return;
+        }
+
+        const format = getSelectedMockFormat();
+        const extMap = {
+          json: 'json',
+          sql: 'sql',
+          csv: 'csv'
+        };
+        const mimeMap = {
+          json: 'application/json;charset=utf-8',
+          sql: 'application/sql;charset=utf-8',
+          csv: 'text/csv;charset=utf-8'
+        };
+
+        const rawTable = mockTableNameInput.value.trim();
+        const safeBaseName =
+          format === 'sql' && rawTable
+            ? rawTable.replace(/[^a-zA-Z0-9_-]/g, '_') || 'mock_data'
+            : 'mock_data';
+        const filename = safeBaseName + '.' + extMap[format];
+
+        const link = document.createElement('a');
+        if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+          const blob = new Blob([content], { type: mimeMap[format] });
+          const blobUrl = URL.createObjectURL(blob);
+          link.href = blobUrl;
+          link.download = filename;
+          link.style.display = 'none';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(function () {
+            URL.revokeObjectURL(blobUrl);
+          }, 1000);
+        } else {
+          link.href = 'data:' + mimeMap[format] + ',' + encodeURIComponent(content);
+          link.download = filename;
+          link.style.display = 'none';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }
+
+        showToast('已开始下载 ' + filename);
+      });
     })();
   </script>
 </body>
