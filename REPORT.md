@@ -5,7 +5,7 @@
 | 轮次 | 提交哈希 | 提交信息 | 说明 |
 | --- | --- | --- | --- |
 | 第一轮 | `7089986`（`70899867c7cac964777a4602ef186b8f22abafa4`） | `feat: page skeleton and JSON tool (format + diff)` | 初始化 Git 仓库并提交页面骨架与 JSON 工具 |
-| 第二轮 | `PENDING_ROUND2_HASH` | `feat: timestamp converter` | 实现时间戳转换工具并更新工作报告（哈希回填见下条 `docs:` 提交，以保证 Git 工作区干净） |
+| 第二轮 | `c0cc228`（`c0cc2284fd9359e3dd33dc4739aa3ef9e6049598`） | `feat: timestamp converter` | 实现时间戳转换工具并更新工作报告（哈希回填见下条 `docs:` 提交，以保证 Git 工作区干净） |
 
 ---
 
