@@ -793,7 +793,7 @@
     .mock-config-grid {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       margin-bottom: 16px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--border-default);
@@ -803,7 +803,15 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px 16px;
+      gap: 10px 14px;
+    }
+
+    .mock-row-top {
+      align-items: flex-start;
+    }
+
+    .mock-row-top .mock-row-label {
+      padding-top: 6px;
     }
 
     .mock-row-label {
@@ -812,6 +820,16 @@
       font-weight: 600;
       color: var(--text-secondary);
       flex-shrink: 0;
+    }
+
+    .mock-source-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mock-source-panel[hidden] {
+      display: none;
     }
 
     .mock-checks-wrap {
@@ -881,6 +899,204 @@
     .mock-check-input:focus-visible + .mock-check-pill {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
+    }
+
+    /* 自定义字段列表与新增栏 */
+    .mock-custom-builder {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mock-custom-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mock-select,
+    .mock-text-sm {
+      height: 34px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mock-text-mono {
+      font-family: var(--font-mono);
+    }
+
+    .mock-input-name {
+      width: 148px;
+    }
+
+    .mock-input-short {
+      width: 78px;
+      font-family: var(--font-mono);
+    }
+
+    .mock-input-wide {
+      width: 240px;
+    }
+
+    .mock-select:focus,
+    .mock-text-sm:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.15);
+    }
+
+    .mock-custom-list {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mock-custom-list[hidden] {
+      display: none;
+    }
+
+    .mock-custom-chip {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-input);
+      overflow: hidden;
+    }
+
+    .mock-custom-chip.is-checked {
+      background-color: var(--bg-active);
+      border-color: rgba(34, 211, 238, 0.45);
+    }
+
+    .mock-custom-chip-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .mock-custom-chip.is-checked .mock-custom-chip-toggle {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .mock-custom-chip-rule {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .mock-custom-chip.is-checked .mock-custom-chip-rule {
+      color: var(--text-secondary);
+    }
+
+    .mock-custom-chip-remove {
+      border: none;
+      border-left: 1px solid var(--border-default);
+      background: transparent;
+      color: var(--text-muted);
+      padding: 4px 8px;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mock-custom-chip-remove:hover {
+      background-color: var(--danger-bg);
+      color: var(--error-text);
+    }
+
+    /* SQL 建表语句导入区 */
+    .mock-ddl-card {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+      background-color: #121820;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mock-ddl-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+
+    .mock-file-input {
+      display: none;
+    }
+
+    .mock-ddl-textarea {
+      min-height: 132px;
+      font-size: 12.5px;
+    }
+
+    .mock-ddl-summary {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      background-color: rgba(21, 40, 51, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mock-ddl-summary[hidden] {
+      display: none;
+    }
+
+    .mock-ddl-summary-head {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .mock-ddl-cols {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mock-ddl-col-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-default);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+
+    .mock-ddl-col-tag.is-skipped {
+      opacity: 0.45;
+      text-decoration: line-through;
+    }
+
+    .mock-ddl-col-type {
+      color: var(--text-muted);
+      font-size: 11px;
     }
 
     .mock-inline-field {
@@ -988,7 +1204,7 @@
     }
 
     .mock-output-textarea {
-      min-height: 330px;
+      min-height: 300px;
     }
 
     @media (max-width: 960px) {
@@ -1244,43 +1460,193 @@
       <section class="tool-panel" id="mock-panel" aria-label="Mock 造数">
         <header class="panel-header">
           <h2 class="panel-title">Mock 造数</h2>
-          <p class="panel-desc">批量生成本地测试数据，支持 JSON 数组、SQL INSERT 语句与 CSV 格式导出。</p>
+          <p class="panel-desc">支持预置与自定义字段组合造数，或导入 SQL 建表语句对全表字段一键造数，导出 JSON / SQL / CSV。</p>
         </header>
 
         <div class="panel-card">
           <div class="mock-config-grid">
-            <!-- 字段勾选 -->
+            <!-- 字段来源模式切换 -->
             <div class="mock-row">
-              <span class="mock-row-label">生成字段</span>
-              <div class="mock-checks-wrap" id="mock-fields-group" role="group" aria-label="选择生成字段">
-                <label class="mock-check-label" for="mock-field-name">
-                  <input type="checkbox" class="mock-check-input" id="mock-field-name" value="name" checked>
-                  <span class="mock-check-pill">姓名</span>
+              <span class="mock-row-label">字段来源</span>
+              <div class="mock-radio-group" role="radiogroup" aria-label="选择字段来源模式">
+                <label class="mock-radio-label" for="mock-source-manual">
+                  <input type="radio" class="mock-radio-input" name="mock-source" id="mock-source-manual" value="manual" checked>
+                  <span class="mock-radio-pill">勾选 / 自定义字段</span>
                 </label>
-                <label class="mock-check-label" for="mock-field-phone">
-                  <input type="checkbox" class="mock-check-input" id="mock-field-phone" value="phone" checked>
-                  <span class="mock-check-pill">手机号</span>
+                <label class="mock-radio-label" for="mock-source-ddl">
+                  <input type="radio" class="mock-radio-input" name="mock-source" id="mock-source-ddl" value="ddl">
+                  <span class="mock-radio-pill">导入 SQL 建表语句</span>
                 </label>
-                <label class="mock-check-label" for="mock-field-email">
-                  <input type="checkbox" class="mock-check-input" id="mock-field-email" value="email" checked>
-                  <span class="mock-check-pill">邮箱</span>
-                </label>
-                <label class="mock-check-label" for="mock-field-order_no">
-                  <input type="checkbox" class="mock-check-input" id="mock-field-order_no" value="order_no">
-                  <span class="mock-check-pill">订单号</span>
-                </label>
-                <label class="mock-check-label" for="mock-field-uuid">
-                  <input type="checkbox" class="mock-check-input" id="mock-field-uuid" value="uuid">
-                  <span class="mock-check-pill">UUID</span>
-                </label>
-                <label class="mock-check-label" for="mock-field-age">
-                  <input type="checkbox" class="mock-check-input" id="mock-field-age" value="age">
-                  <span class="mock-check-pill">年龄</span>
-                </label>
-                <label class="mock-check-label" for="mock-field-city">
-                  <input type="checkbox" class="mock-check-input" id="mock-field-city" value="city">
-                  <span class="mock-check-pill">城市</span>
-                </label>
+              </div>
+              <span class="mock-field-hint" id="mock-source-hint">当前使用下方勾选的预置字段与自定义字段生成数据</span>
+            </div>
+
+            <!-- 来源模式 A：预置勾选 + 自定义字段 -->
+            <div class="mock-source-panel" id="mock-manual-panel">
+              <div class="mock-row">
+                <span class="mock-row-label">预置字段</span>
+                <div class="mock-checks-wrap" id="mock-fields-group" role="group" aria-label="选择生成字段">
+                  <label class="mock-check-label" for="mock-field-name">
+                    <input type="checkbox" class="mock-check-input" id="mock-field-name" value="name" checked>
+                    <span class="mock-check-pill">姓名</span>
+                  </label>
+                  <label class="mock-check-label" for="mock-field-phone">
+                    <input type="checkbox" class="mock-check-input" id="mock-field-phone" value="phone" checked>
+                    <span class="mock-check-pill">手机号</span>
+                  </label>
+                  <label class="mock-check-label" for="mock-field-email">
+                    <input type="checkbox" class="mock-check-input" id="mock-field-email" value="email" checked>
+                    <span class="mock-check-pill">邮箱</span>
+                  </label>
+                  <label class="mock-check-label" for="mock-field-order_no">
+                    <input type="checkbox" class="mock-check-input" id="mock-field-order_no" value="order_no">
+                    <span class="mock-check-pill">订单号</span>
+                  </label>
+                  <label class="mock-check-label" for="mock-field-uuid">
+                    <input type="checkbox" class="mock-check-input" id="mock-field-uuid" value="uuid">
+                    <span class="mock-check-pill">UUID</span>
+                  </label>
+                  <label class="mock-check-label" for="mock-field-age">
+                    <input type="checkbox" class="mock-check-input" id="mock-field-age" value="age">
+                    <span class="mock-check-pill">年龄</span>
+                  </label>
+                  <label class="mock-check-label" for="mock-field-city">
+                    <input type="checkbox" class="mock-check-input" id="mock-field-city" value="city">
+                    <span class="mock-check-pill">城市</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="mock-row mock-row-top">
+                <span class="mock-row-label">自定义字段</span>
+                <div class="mock-custom-builder">
+                  <div class="mock-custom-controls">
+                    <input
+                      type="text"
+                      class="mock-text-sm mock-text-mono mock-input-name"
+                      id="mock-custom-name"
+                      autocomplete="off"
+                      spellcheck="false"
+                      placeholder="字段名，如 status"
+                      aria-label="自定义字段名"
+                    >
+                    <select class="mock-select" id="mock-custom-type" aria-label="自定义字段类型">
+                      <option value="string">随机字符串</option>
+                      <option value="int">随机整数</option>
+                      <option value="decimal">随机小数</option>
+                      <option value="datetime">日期时间</option>
+                      <option value="boolean">布尔值</option>
+                      <option value="enum">枚举值</option>
+                      <option value="fixed">固定值</option>
+                    </select>
+
+                    <!-- 字符串长度参数 -->
+                    <span class="mock-inline-field" id="mock-custom-len-wrap">
+                      <span class="mock-field-hint">长度</span>
+                      <input
+                        type="text"
+                        inputmode="numeric"
+                        class="mock-text-sm mock-input-short"
+                        id="mock-custom-len"
+                        value="8"
+                        autocomplete="off"
+                        aria-label="字符串长度"
+                      >
+                    </span>
+
+                    <!-- 整数/小数范围参数 -->
+                    <span class="mock-inline-field" id="mock-custom-range-wrap" hidden>
+                      <span class="mock-field-hint">范围</span>
+                      <input
+                        type="text"
+                        inputmode="numeric"
+                        class="mock-text-sm mock-input-short"
+                        id="mock-custom-min"
+                        value="1"
+                        autocomplete="off"
+                        aria-label="最小值"
+                      >
+                      <span class="mock-field-hint">~</span>
+                      <input
+                        type="text"
+                        inputmode="numeric"
+                        class="mock-text-sm mock-input-short"
+                        id="mock-custom-max"
+                        value="1000"
+                        autocomplete="off"
+                        aria-label="最大值"
+                      >
+                    </span>
+
+                    <!-- 小数位数参数 -->
+                    <span class="mock-inline-field" id="mock-custom-scale-wrap" hidden>
+                      <span class="mock-field-hint">小数位</span>
+                      <input
+                        type="text"
+                        inputmode="numeric"
+                        class="mock-text-sm mock-input-short"
+                        id="mock-custom-scale"
+                        value="2"
+                        autocomplete="off"
+                        aria-label="小数位数"
+                      >
+                    </span>
+
+                    <!-- 枚举/固定值文本参数 -->
+                    <span class="mock-inline-field" id="mock-custom-text-wrap" hidden>
+                      <input
+                        type="text"
+                        class="mock-text-sm mock-input-wide"
+                        id="mock-custom-text"
+                        autocomplete="off"
+                        spellcheck="false"
+                        placeholder="多个值用逗号分隔，如 待支付,已支付"
+                        aria-label="枚举或固定值内容"
+                      >
+                    </span>
+
+                    <button type="button" class="btn btn-sm" id="mock-btn-add-custom">添加字段</button>
+                  </div>
+
+                  <div class="mock-custom-list" id="mock-custom-list" hidden aria-label="已添加的自定义字段"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 来源模式 B：SQL 建表语句全字段造数 -->
+            <div class="mock-source-panel" id="mock-ddl-panel" hidden>
+              <div class="mock-ddl-card">
+                <div class="mock-ddl-bar">
+                  <div class="btn-group">
+                    <input type="file" class="mock-file-input" id="mock-ddl-file" accept=".sql,.txt">
+                    <button type="button" class="btn btn-sm btn-primary" id="mock-btn-upload-ddl">上传 .sql / .txt 文件</button>
+                    <button type="button" class="btn btn-sm" id="mock-btn-parse-ddl">解析建表语句</button>
+                    <button type="button" class="btn btn-sm" id="mock-btn-ddl-sample">填入建表示例</button>
+                    <span class="mock-inline-field" id="mock-ddl-table-select-wrap" hidden>
+                      <label class="mock-field-hint" for="mock-ddl-table-select">选择表：</label>
+                      <select class="mock-select" id="mock-ddl-table-select"></select>
+                    </span>
+                  </div>
+                  <div class="btn-group">
+                    <label class="mock-check-label" for="mock-ddl-skip-autoinc">
+                      <input type="checkbox" class="mock-check-input" id="mock-ddl-skip-autoinc">
+                      <span class="mock-check-pill">跳过自增列</span>
+                    </label>
+                    <button type="button" class="btn btn-sm btn-danger" id="mock-btn-clear-ddl">清空建表</button>
+                  </div>
+                </div>
+
+                <textarea
+                  id="mock-ddl-input"
+                  class="code-textarea mock-ddl-textarea"
+                  spellcheck="false"
+                  placeholder="上传 .sql 建表文件，或在此直接粘贴 CREATE TABLE 建表语句（支持 MySQL 与标准 SQL）..."
+                ></textarea>
+
+                <div class="mock-ddl-summary" id="mock-ddl-summary" hidden>
+                  <div class="mock-ddl-summary-head" id="mock-ddl-summary-head"></div>
+                  <div class="mock-ddl-cols" id="mock-ddl-cols"></div>
+                </div>
               </div>
             </div>
 
@@ -2395,7 +2761,7 @@
       });
 
       /* ===== Mock 造数 ===== */
-      // 固定字段顺序：name、phone、email、order_no、uuid、age、city（与勾选先后无关）
+      // 固定预置字段顺序：name、phone、email、order_no、uuid、age、city（与勾选先后无关）
       const MOCK_FIELD_KEYS = ['name', 'phone', 'email', 'order_no', 'uuid', 'age', 'city'];
 
       const mockFieldCheckboxes = MOCK_FIELD_KEYS.map(function (key) {
@@ -2405,6 +2771,42 @@
         };
       });
 
+      const mockSourceManualRadio = document.getElementById('mock-source-manual');
+      const mockSourceDdlRadio = document.getElementById('mock-source-ddl');
+      const mockSourceHint = document.getElementById('mock-source-hint');
+      const mockManualPanel = document.getElementById('mock-manual-panel');
+      const mockDdlPanel = document.getElementById('mock-ddl-panel');
+
+      // 自定义字段相关 DOM
+      const mockCustomNameInput = document.getElementById('mock-custom-name');
+      const mockCustomTypeSelect = document.getElementById('mock-custom-type');
+      const mockCustomLenWrap = document.getElementById('mock-custom-len-wrap');
+      const mockCustomLenInput = document.getElementById('mock-custom-len');
+      const mockCustomRangeWrap = document.getElementById('mock-custom-range-wrap');
+      const mockCustomMinInput = document.getElementById('mock-custom-min');
+      const mockCustomMaxInput = document.getElementById('mock-custom-max');
+      const mockCustomScaleWrap = document.getElementById('mock-custom-scale-wrap');
+      const mockCustomScaleInput = document.getElementById('mock-custom-scale');
+      const mockCustomTextWrap = document.getElementById('mock-custom-text-wrap');
+      const mockCustomTextInput = document.getElementById('mock-custom-text');
+      const mockBtnAddCustom = document.getElementById('mock-btn-add-custom');
+      const mockCustomListEl = document.getElementById('mock-custom-list');
+
+      // SQL 建表语句相关 DOM
+      const mockDdlFileInput = document.getElementById('mock-ddl-file');
+      const mockBtnUploadDdl = document.getElementById('mock-btn-upload-ddl');
+      const mockBtnParseDdl = document.getElementById('mock-btn-parse-ddl');
+      const mockBtnDdlSample = document.getElementById('mock-btn-ddl-sample');
+      const mockDdlTableSelectWrap = document.getElementById('mock-ddl-table-select-wrap');
+      const mockDdlTableSelect = document.getElementById('mock-ddl-table-select');
+      const mockDdlSkipAutoinc = document.getElementById('mock-ddl-skip-autoinc');
+      const mockBtnClearDdl = document.getElementById('mock-btn-clear-ddl');
+      const mockDdlInput = document.getElementById('mock-ddl-input');
+      const mockDdlSummary = document.getElementById('mock-ddl-summary');
+      const mockDdlSummaryHead = document.getElementById('mock-ddl-summary-head');
+      const mockDdlColsEl = document.getElementById('mock-ddl-cols');
+
+      // 通用生成配置 DOM
       const mockCountInput = document.getElementById('mock-count');
       const mockFormatRadios = [
         document.getElementById('mock-format-json'),
@@ -2444,7 +2846,6 @@
         '墨', '怡', '然', '嫣', '佑', '豪', '洁', '强', '敏', '宁'
       ];
 
-      // 拼音音节与常见邮箱域名（用于构造自然且合法的邮箱）
       const MOCK_PINYIN_PREFIX = [
         'wang', 'li', 'zhang', 'liu', 'chen', 'yang', 'zhao', 'huang', 'zhou', 'wu',
         'xu', 'sun', 'hu', 'zhu', 'gao', 'lin', 'he', 'guo', 'ma', 'luo',
@@ -2473,26 +2874,62 @@
         '宁波', '合肥'
       ];
 
-      let mockLastRows = null;
-      let mockLastFields = null;
+      const MOCK_SAMPLE_DDL = [
+        'CREATE TABLE `t_customer_order` (',
+        '  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT \'主键ID\',',
+        '  `order_no` VARCHAR(32) NOT NULL COMMENT \'订单编号\',',
+        '  `customer_name` VARCHAR(32) NOT NULL COMMENT \'客户姓名\',',
+        '  `mobile` VARCHAR(20) NOT NULL COMMENT \'联系手机号\',',
+        '  `email` VARCHAR(64) DEFAULT NULL COMMENT \'电子邮箱\',',
+        '  `city` VARCHAR(32) NOT NULL COMMENT \'收货城市\',',
+        '  `pay_amount` DECIMAL(10, 2) NOT NULL DEFAULT 0.00 COMMENT \'实付金额\',',
+        '  `item_count` INT NOT NULL DEFAULT 1 COMMENT \'商品件数\',',
+        '  `pay_status` ENUM(\'PENDING\', \'PAID\', \'REFUNDED\') NOT NULL DEFAULT \'PAID\' COMMENT \'支付状态\',',
+        '  `is_vip` TINYINT(1) NOT NULL DEFAULT 0 COMMENT \'是否VIP\',',
+        '  `created_at` DATETIME NOT NULL COMMENT \'下单时间\',',
+        '  PRIMARY KEY (`id`),',
+        '  UNIQUE KEY `uk_order_no` (`order_no`),',
+        '  KEY `idx_mobile` (`mobile`)',
+        ') ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT=\'客户订单表\';'
+      ].join('\n');
 
-      /**
-       * 生成 [0, maxExclusive) 范围内的随机整数
-       */
+      // 用户已添加的自定义字段列表：[{ id, key, ruleType, params, summary, checked }]
+      const mockCustomFields = [];
+      let mockCustomNextId = 1;
+
+      // 已解析的 SQL 建表信息列表：[{ tableName, columns: [...] }]
+      let mockParsedTables = [];
+      let mockActiveTableIndex = 0;
+      let mockLastParsedDdlText = '';
+
+      // 最近一次生成缓存（用于切换输出格式 / 修改表名时即时重绘）
+      let mockLastRows = null;
+      let mockLastFieldSignature = '';
+      let mockLastFieldNames = null;
+
       function randomInt(maxExclusive) {
         return Math.floor(Math.random() * maxExclusive);
       }
 
-      /**
-       * 从数组中随机取出一项
-       */
+      function randomIntBetween(minVal, maxVal) {
+        const low = Math.ceil(Math.min(minVal, maxVal));
+        const high = Math.floor(Math.max(minVal, maxVal));
+        return low + randomInt(Math.max(1, high - low + 1));
+      }
+
       function pickRandom(list) {
         return list[randomInt(list.length)];
       }
 
-      /**
-       * 姓名规则：常见姓氏 + 1~2 字名字（总长 2–3 个汉字）
-       */
+      function generateRandomAlphaNum(length) {
+        const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        let out = '';
+        for (let i = 0; i < length; i += 1) {
+          out += chars.charAt(randomInt(chars.length));
+        }
+        return out;
+      }
+
       function generateMockName() {
         const surname = pickRandom(MOCK_SURNAMES);
         if (randomInt(2) === 0) {
@@ -2501,9 +2938,6 @@
         return surname + pickRandom(MOCK_GIVEN_FIRST) + pickRandom(MOCK_GIVEN_SECOND);
       }
 
-      /**
-       * 手机号规则：1 开头 11 位，第二位 3–9，同批次内去重
-       */
       function generateUniquePhone(usedSet) {
         while (true) {
           let phone = '1' + String(3 + randomInt(7));
@@ -2517,9 +2951,6 @@
         }
       }
 
-      /**
-       * 邮箱规则：拼音字母数字组合 + 常见域名后缀，同批次内去重
-       */
       function generateUniqueEmail(usedSet) {
         while (true) {
           const digitsLen = 2 + randomInt(3);
@@ -2536,9 +2967,6 @@
         }
       }
 
-      /**
-       * 获取本地日期前缀 yyyyMMdd
-       */
       function getLocalYyyyMmDd() {
         const now = new Date();
         const y = String(now.getFullYear());
@@ -2547,9 +2975,6 @@
         return y + m + d;
       }
 
-      /**
-       * 订单号规则：yyyyMMdd 日期 + 8 位随机数字（满足至少 6 位随机数字），同批次内去重
-       */
       function generateUniqueOrderNo(datePrefix, usedSet) {
         while (true) {
           let randDigits = '';
@@ -2564,9 +2989,6 @@
         }
       }
 
-      /**
-       * UUID 规则：标准 v4 格式（版本号位为 4，变体位为 8/9/a/b），同批次内去重
-       */
       function generateUniqueUuidV4(usedSet) {
         const hexTable = '0123456789abcdef';
         while (true) {
@@ -2578,7 +3000,6 @@
               bytes[i] = randomInt(256);
             }
           }
-          // 设置第 7 字节高 4 位为 0100（v4），第 9 字节高 2 位为 10（8/9/a/b）
           bytes[6] = (bytes[6] & 0x0f) | 0x40;
           bytes[8] = (bytes[8] & 0x3f) | 0x80;
 
@@ -2599,21 +3020,18 @@
       }
 
       /**
-       * 按固定顺序返回当前已勾选的英文字段名数组
+       * 生成近 90 天内的随机本地日期时间
        */
-      function getSelectedMockFields() {
-        const selected = [];
-        for (let i = 0; i < mockFieldCheckboxes.length; i += 1) {
-          if (mockFieldCheckboxes[i].el.checked) {
-            selected.push(mockFieldCheckboxes[i].key);
-          }
-        }
-        return selected;
+      function generateRandomRecentDateObj() {
+        const now = Date.now();
+        const offsetMs = randomInt(90 * 24 * 3600) * 1000;
+        return new Date(now - offsetMs);
       }
 
-      /**
-       * 获取当前选中的输出格式（json / sql / csv）
-       */
+      function getMockSourceMode() {
+        return mockSourceDdlRadio.checked ? 'ddl' : 'manual';
+      }
+
       function getSelectedMockFormat() {
         for (let i = 0; i < mockFormatRadios.length; i += 1) {
           if (mockFormatRadios[i].checked) {
@@ -2623,10 +3041,1136 @@
         return 'json';
       }
 
+      function setSelectedMockFormat(targetFormat) {
+        for (let i = 0; i < mockFormatRadios.length; i += 1) {
+          mockFormatRadios[i].checked = mockFormatRadios[i].value === targetFormat;
+        }
+        mockTableWrap.hidden = targetFormat !== 'sql';
+      }
+
+      /* ----- 字段来源模式切换 ----- */
+      function updateMockSourceModeUI() {
+        const isDdl = getMockSourceMode() === 'ddl';
+        mockManualPanel.hidden = isDdl;
+        mockDdlPanel.hidden = !isDdl;
+        mockSourceHint.textContent = isDdl
+          ? '当前按建表语句解析出的全部字段造数（忽略手动勾选字段）'
+          : '当前使用下方勾选的预置字段与自定义字段生成数据';
+      }
+
+      mockSourceManualRadio.addEventListener('change', updateMockSourceModeUI);
+      mockSourceDdlRadio.addEventListener('change', updateMockSourceModeUI);
+
+      /* ----- 自定义字段管理 ----- */
+      function updateCustomParamVisibility() {
+        const t = mockCustomTypeSelect.value;
+        mockCustomLenWrap.hidden = t !== 'string';
+        mockCustomRangeWrap.hidden = t !== 'int' && t !== 'decimal';
+        mockCustomScaleWrap.hidden = t !== 'decimal';
+        mockCustomTextWrap.hidden = t !== 'enum' && t !== 'fixed';
+
+        if (t === 'enum') {
+          mockCustomTextInput.placeholder = '多个值用逗号分隔，如 待支付,已支付,已完成';
+        } else if (t === 'fixed') {
+          mockCustomTextInput.placeholder = '输入固定值内容';
+        }
+      }
+
+      mockCustomTypeSelect.addEventListener('change', updateCustomParamVisibility);
+      updateCustomParamVisibility();
+
+      function renderCustomFieldsList() {
+        mockCustomListEl.textContent = '';
+        if (mockCustomFields.length === 0) {
+          mockCustomListEl.hidden = true;
+          return;
+        }
+        mockCustomListEl.hidden = false;
+
+        mockCustomFields.forEach(function (item) {
+          const chip = document.createElement('div');
+          chip.className = 'mock-custom-chip' + (item.checked ? ' is-checked' : '');
+
+          const label = document.createElement('label');
+          label.className = 'mock-custom-chip-toggle';
+          const cbId = 'mock-custom-cb-' + item.id;
+          label.setAttribute('for', cbId);
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.id = cbId;
+          cb.checked = item.checked;
+          cb.addEventListener('change', function () {
+            item.checked = cb.checked;
+            chip.classList.toggle('is-checked', item.checked);
+          });
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'mock-text-mono';
+          nameSpan.textContent = item.key;
+
+          const ruleSpan = document.createElement('span');
+          ruleSpan.className = 'mock-custom-chip-rule';
+          ruleSpan.textContent = '(' + item.summary + ')';
+
+          label.appendChild(cb);
+          label.appendChild(nameSpan);
+          label.appendChild(ruleSpan);
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'mock-custom-chip-remove';
+          removeBtn.id = 'mock-custom-del-' + item.id;
+          removeBtn.title = '删除该自定义字段';
+          removeBtn.setAttribute('aria-label', '删除自定义字段 ' + item.key);
+          removeBtn.textContent = '×';
+          removeBtn.addEventListener('click', function () {
+            const idx = mockCustomFields.indexOf(item);
+            if (idx !== -1) {
+              mockCustomFields.splice(idx, 1);
+              renderCustomFieldsList();
+              setStatus(mockStatus, 'info', '已移除自定义字段「' + item.key + '」');
+            }
+          });
+
+          chip.appendChild(label);
+          chip.appendChild(removeBtn);
+          mockCustomListEl.appendChild(chip);
+        });
+      }
+
+      function addCustomMockField() {
+        const key = mockCustomNameInput.value.trim();
+        if (!key) {
+          setStatus(mockStatus, 'error', '请先输入自定义字段名');
+          return;
+        }
+        if (!/^[a-zA-Z_\u4e00-\u9fa5][a-zA-Z0-9_\u4e00-\u9fa5]*$/.test(key)) {
+          setStatus(mockStatus, 'error', '自定义字段名仅支持字母、中文、数字和下划线，且不能以数字开头');
+          return;
+        }
+        const existsFixed = MOCK_FIELD_KEYS.indexOf(key) !== -1;
+        const existsCustom = mockCustomFields.some(function (f) {
+          return f.key === key;
+        });
+        if (existsFixed || existsCustom) {
+          setStatus(mockStatus, 'error', '字段名「' + key + '」已存在，请勿重复添加');
+          return;
+        }
+
+        const ruleType = mockCustomTypeSelect.value;
+        const params = {};
+        let summary = '';
+
+        if (ruleType === 'string') {
+          const lenRaw = mockCustomLenInput.value.trim();
+          if (!/^\d+$/.test(lenRaw) || Number(lenRaw) < 1 || Number(lenRaw) > 64) {
+            setStatus(mockStatus, 'error', '随机字符串长度需为 1–64 的整数');
+            return;
+          }
+          params.length = Number(lenRaw);
+          summary = '字符串:' + params.length;
+        } else if (ruleType === 'int') {
+          const minRaw = mockCustomMinInput.value.trim();
+          const maxRaw = mockCustomMaxInput.value.trim();
+          if (!/^[+-]?\d+$/.test(minRaw) || !/^[+-]?\d+$/.test(maxRaw)) {
+            setStatus(mockStatus, 'error', '随机整数的最小值与最大值必须为整数');
+            return;
+          }
+          const minVal = Number(minRaw);
+          const maxVal = Number(maxRaw);
+          if (minVal > maxVal) {
+            setStatus(mockStatus, 'error', '随机整数的最小值不能大于最大值');
+            return;
+          }
+          params.min = minVal;
+          params.max = maxVal;
+          summary = '整数:' + minVal + '~' + maxVal;
+        } else if (ruleType === 'decimal') {
+          const minRaw = mockCustomMinInput.value.trim();
+          const maxRaw = mockCustomMaxInput.value.trim();
+          const scaleRaw = mockCustomScaleInput.value.trim();
+          if (
+            minRaw === '' ||
+            maxRaw === '' ||
+            Number.isNaN(Number(minRaw)) ||
+            Number.isNaN(Number(maxRaw))
+          ) {
+            setStatus(mockStatus, 'error', '随机小数的最小值与最大值必须为有效数字');
+            return;
+          }
+          if (!/^\d+$/.test(scaleRaw) || Number(scaleRaw) < 1 || Number(scaleRaw) > 6) {
+            setStatus(mockStatus, 'error', '小数位数需为 1–6 的整数');
+            return;
+          }
+          const minVal = Number(minRaw);
+          const maxVal = Number(maxRaw);
+          if (minVal > maxVal) {
+            setStatus(mockStatus, 'error', '随机小数的最小值不能大于最大值');
+            return;
+          }
+          params.min = minVal;
+          params.max = maxVal;
+          params.scale = Number(scaleRaw);
+          summary = '小数:' + params.scale + '位';
+        } else if (ruleType === 'datetime') {
+          summary = '日期时间';
+        } else if (ruleType === 'boolean') {
+          summary = '布尔';
+        } else if (ruleType === 'enum') {
+          const items = mockCustomTextInput.value
+            .split(/[,，]/)
+            .map(function (s) {
+              return s.trim();
+            })
+            .filter(function (s) {
+              return s.length > 0;
+            });
+          if (items.length === 0) {
+            setStatus(mockStatus, 'error', '枚举值不能为空，请用逗号分隔输入至少一个候选值');
+            return;
+          }
+          params.options = items;
+          summary = '枚举:' + items.length + '项';
+        } else if (ruleType === 'fixed') {
+          params.fixedValue = mockCustomTextInput.value;
+          const shortVal =
+            params.fixedValue.length > 10 ? params.fixedValue.slice(0, 10) + '…' : params.fixedValue;
+          summary = '固定:' + (shortVal || '空');
+        }
+
+        mockCustomFields.push({
+          id: mockCustomNextId++,
+          key: key,
+          ruleType: ruleType,
+          params: params,
+          summary: summary,
+          checked: true
+        });
+
+        mockCustomNameInput.value = '';
+        if (ruleType === 'enum' || ruleType === 'fixed') {
+          mockCustomTextInput.value = '';
+        }
+        renderCustomFieldsList();
+        setStatus(mockStatus, 'success', '已添加自定义字段「' + key + '」，点击「生成」即可生效。');
+      }
+
+      mockBtnAddCustom.addEventListener('click', addCustomMockField);
+      mockCustomNameInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          addCustomMockField();
+        }
+      });
+      mockCustomTextInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          addCustomMockField();
+        }
+      });
+
+      function generateCustomFieldValue(customField) {
+        const t = customField.ruleType;
+        const p = customField.params;
+        if (t === 'string') {
+          return generateRandomAlphaNum(p.length);
+        }
+        if (t === 'int') {
+          return randomIntBetween(p.min, p.max);
+        }
+        if (t === 'decimal') {
+          const val = p.min + Math.random() * (p.max - p.min);
+          return Number(val.toFixed(p.scale));
+        }
+        if (t === 'datetime') {
+          return formatLocalDate(generateRandomRecentDateObj(), ' ');
+        }
+        if (t === 'boolean') {
+          return randomInt(2) === 1;
+        }
+        if (t === 'enum') {
+          return pickRandom(p.options);
+        }
+        if (t === 'fixed') {
+          return p.fixedValue;
+        }
+        return '';
+      }
+
+      /* ----- SQL 建表语句（DDL）本地解析与智能造数 ----- */
+
       /**
-       * 批量构造原始数据对象数组，保证同批次手机号、邮箱、订单号、UUID 不重复
+       * 安全剥离 SQL 注释（--、#、/* ... * /），跳过单引号/双引号/反引号字符串内部内容
        */
-      function buildMockRecords(count, fields) {
+      function stripSqlComments(sqlText) {
+        let out = '';
+        let i = 0;
+        const len = sqlText.length;
+        let quoteChar = '';
+
+        while (i < len) {
+          const ch = sqlText[i];
+          const next = i + 1 < len ? sqlText[i + 1] : '';
+
+          if (quoteChar) {
+            out += ch;
+            if (ch === '\\' && i + 1 < len) {
+              out += sqlText[i + 1];
+              i += 2;
+              continue;
+            }
+            if (ch === quoteChar) {
+              if (i + 1 < len && sqlText[i + 1] === quoteChar) {
+                out += sqlText[i + 1];
+                i += 2;
+                continue;
+              }
+              quoteChar = '';
+            }
+            i += 1;
+            continue;
+          }
+
+          if (ch === "'" || ch === '"' || ch === '`') {
+            quoteChar = ch;
+            out += ch;
+            i += 1;
+            continue;
+          }
+
+          // 单行注释 -- 或 #
+          if ((ch === '-' && next === '-') || ch === '#') {
+            while (i < len && sqlText[i] !== '\n') {
+              i += 1;
+            }
+            continue;
+          }
+
+          // 块注释 /* ... */
+          if (ch === '/' && next === '*') {
+            i += 2;
+            while (i < len && !(sqlText[i] === '*' && sqlText[i + 1] === '/')) {
+              i += 1;
+            }
+            i += 2;
+            out += ' ';
+            continue;
+          }
+
+          out += ch;
+          i += 1;
+        }
+        return out;
+      }
+
+      /**
+       * 去除 SQL 标识符外围的反引号、双引号或方括号
+       */
+      function unquoteSqlIdentifier(rawId) {
+        const trimmed = rawId.trim();
+        if (!trimmed) {
+          return '';
+        }
+        // 若带库名前缀（如 `db`.`table`），取最后一段表名/列名
+        const parts = [];
+        let buf = '';
+        let quote = '';
+        for (let i = 0; i < trimmed.length; i += 1) {
+          const ch = trimmed[i];
+          if (quote) {
+            if (ch === quote) {
+              quote = '';
+            } else {
+              buf += ch;
+            }
+          } else if (ch === '`' || ch === '"') {
+            quote = ch;
+          } else if (ch === '[') {
+            quote = ']';
+          } else if (ch === '.') {
+            parts.push(buf.trim());
+            buf = '';
+          } else {
+            buf += ch;
+          }
+        }
+        parts.push(buf.trim());
+        return parts[parts.length - 1] || trimmed;
+      }
+
+      /**
+       * 在括号与引号平衡前提下，按顶层逗号切分建表语句内部定义项
+       */
+      function splitSqlTopLevelCommas(body) {
+        const items = [];
+        let current = '';
+        let depth = 0;
+        let quote = '';
+
+        for (let i = 0; i < body.length; i += 1) {
+          const ch = body[i];
+          if (quote) {
+            current += ch;
+            if (ch === '\\' && i + 1 < body.length) {
+              current += body[i + 1];
+              i += 1;
+              continue;
+            }
+            if (ch === quote) {
+              if (i + 1 < body.length && body[i + 1] === quote) {
+                current += body[i + 1];
+                i += 1;
+                continue;
+              }
+              quote = '';
+            }
+            continue;
+          }
+
+          if (ch === "'" || ch === '"' || ch === '`') {
+            quote = ch;
+            current += ch;
+          } else if (ch === '(') {
+            depth += 1;
+            current += ch;
+          } else if (ch === ')') {
+            depth = Math.max(0, depth - 1);
+            current += ch;
+          } else if (ch === ',' && depth === 0) {
+            if (current.trim()) {
+              items.push(current.trim());
+            }
+            current = '';
+          } else {
+            current += ch;
+          }
+        }
+        if (current.trim()) {
+          items.push(current.trim());
+        }
+        return items;
+      }
+
+      /**
+       * 解析 ENUM('a', 'b') / SET('x', 'y') 括号内的字符串候选项
+       */
+      function parseSqlEnumOptions(argsText) {
+        const options = [];
+        let i = 0;
+        const len = argsText.length;
+        while (i < len) {
+          while (i < len && argsText[i] !== "'" && argsText[i] !== '"') {
+            i += 1;
+          }
+          if (i >= len) {
+            break;
+          }
+          const q = argsText[i];
+          i += 1;
+          let val = '';
+          while (i < len) {
+            const ch = argsText[i];
+            if (ch === '\\' && i + 1 < len) {
+              val += argsText[i + 1];
+              i += 2;
+              continue;
+            }
+            if (ch === q) {
+              if (i + 1 < len && argsText[i + 1] === q) {
+                val += q;
+                i += 2;
+                continue;
+              }
+              i += 1;
+              break;
+            }
+            val += ch;
+            i += 1;
+          }
+          options.push(val);
+        }
+        return options;
+      }
+
+      /**
+       * 解析单条列定义（如 "`pay_amount` DECIMAL(10, 2) NOT NULL COMMENT '金额'"）
+       */
+      function parseSingleSqlColumn(itemText) {
+        let pos = 0;
+        const len = itemText.length;
+        while (pos < len && /\s/.test(itemText[pos])) {
+          pos += 1;
+        }
+        if (pos >= len) {
+          return null;
+        }
+
+        let colName = '';
+        const firstCh = itemText[pos];
+
+        if (firstCh === '`' || firstCh === '"' || firstCh === '[') {
+          const closeCh = firstCh === '[' ? ']' : firstCh;
+          pos += 1;
+          while (pos < len && itemText[pos] !== closeCh) {
+            colName += itemText[pos];
+            pos += 1;
+          }
+          pos += 1;
+        } else {
+          // 未加引号时先排除表级约束行（PRIMARY KEY / UNIQUE KEY / KEY / INDEX / FOREIGN KEY / CHECK / CONSTRAINT）
+          if (
+            /^(?:CONSTRAINT\b|PRIMARY\s+KEY\b|FOREIGN\s+KEY\b|UNIQUE(?:\s+KEY|\s+INDEX)?\s*(?:[`"[\w]+\s*)?\(|(?:FULLTEXT|SPATIAL)\s+(?:KEY|INDEX)\b|(?:KEY|INDEX)\s*(?:[`"[\w]+\s*)?\(|CHECK\s*\(|PERIOD\s+FOR\b)/i.test(
+              itemText.slice(pos)
+            )
+          ) {
+            return null;
+          }
+          while (pos < len && !/[\s(]/.test(itemText[pos])) {
+            colName += itemText[pos];
+            pos += 1;
+          }
+        }
+
+        colName = colName.trim();
+        if (!colName) {
+          return null;
+        }
+
+        const rest = itemText.slice(pos).trim();
+        if (!rest) {
+          return null;
+        }
+
+        // 提取数据类型关键词（兼容 CHARACTER VARYING / DOUBLE PRECISION 等多词类型）
+        const typeMatch = rest.match(
+          /^(CHARACTER\s+VARYING|NATIONAL\s+VARCHAR|DOUBLE\s+PRECISION|[A-Za-z][A-Za-z0-9_]*)/i
+        );
+        if (!typeMatch) {
+          return null;
+        }
+
+        const rawBaseType = typeMatch[1].toUpperCase().replace(/\s+/g, ' ');
+        let baseType = rawBaseType;
+        if (rawBaseType === 'CHARACTER VARYING' || rawBaseType === 'NATIONAL VARCHAR') {
+          baseType = 'VARCHAR';
+        } else if (rawBaseType === 'DOUBLE PRECISION') {
+          baseType = 'DOUBLE';
+        }
+
+        let cursor = typeMatch[0].length;
+        while (cursor < rest.length && /\s/.test(rest[cursor])) {
+          cursor += 1;
+        }
+
+        // 提取紧跟类型后的括号参数，如 (32)、(10, 2)、('A', 'B')
+        let typeArgs = '';
+        if (rest[cursor] === '(') {
+          let depth = 0;
+          let quote = '';
+          const startArg = cursor + 1;
+          for (; cursor < rest.length; cursor += 1) {
+            const c = rest[cursor];
+            if (quote) {
+              if (c === '\\' && cursor + 1 < rest.length) {
+                cursor += 1;
+                continue;
+              }
+              if (c === quote) {
+                if (cursor + 1 < rest.length && rest[cursor + 1] === quote) {
+                  cursor += 1;
+                  continue;
+                }
+                quote = '';
+              }
+              continue;
+            }
+            if (c === "'" || c === '"') {
+              quote = c;
+            } else if (c === '(') {
+              depth += 1;
+            } else if (c === ')') {
+              depth -= 1;
+              if (depth === 0) {
+                typeArgs = rest.slice(startArg, cursor).trim();
+                cursor += 1;
+                break;
+              }
+            }
+          }
+        }
+
+        const modifiers = rest.slice(cursor);
+        const isAutoIncrement =
+          /\bAUTO_INCREMENT\b|\bAUTOINCREMENT\b|\bGENERATED\s+(?:ALWAYS|BY\s+DEFAULT)\s+AS\s+IDENTITY\b/i.test(
+            modifiers
+          ) ||
+          baseType === 'SERIAL' ||
+          baseType === 'BIGSERIAL' ||
+          baseType === 'SMALLSERIAL';
+
+        const isUnique = /\bPRIMARY\s+KEY\b|\bUNIQUE\b/i.test(modifiers);
+
+        let lengthLimit = null;
+        let numPrecision = null;
+        let numScale = null;
+        let enumOptions = null;
+
+        if (baseType === 'ENUM' || baseType === 'SET') {
+          enumOptions = parseSqlEnumOptions(typeArgs);
+        } else if (typeArgs) {
+          const parts = typeArgs.split(',').map(function (p) {
+            return p.trim();
+          });
+          if (/^\d+$/.test(parts[0])) {
+            lengthLimit = Number(parts[0]);
+            numPrecision = Number(parts[0]);
+          }
+          if (parts.length > 1 && /^\d+$/.test(parts[1])) {
+            numScale = Number(parts[1]);
+          }
+        }
+
+        const displayType =
+          baseType === 'ENUM' || baseType === 'SET'
+            ? baseType
+            : typeArgs
+            ? baseType + '(' + typeArgs + ')'
+            : baseType;
+
+        return {
+          name: colName,
+          baseType: baseType,
+          displayType: displayType,
+          lengthLimit: lengthLimit,
+          numPrecision: numPrecision,
+          numScale: numScale,
+          enumOptions: enumOptions,
+          isAutoIncrement: isAutoIncrement,
+          isUnique: isUnique
+        };
+      }
+
+      /**
+       * 从完整 SQL 文本中解析全部 CREATE TABLE 表结构
+       */
+      function parseCreateTableStatements(rawSql) {
+        const cleaned = stripSqlComments(rawSql);
+        const createRegex = /CREATE\s+(?:TEMPORARY\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?/gi;
+        const tables = [];
+        let match = null;
+
+        while ((match = createRegex.exec(cleaned)) !== null) {
+          let idx = match.index + match[0].length;
+          const openParen = cleaned.indexOf('(', idx);
+          if (openParen === -1) {
+            continue;
+          }
+
+          const rawTableToken = cleaned.slice(idx, openParen).trim();
+          const tableName = unquoteSqlIdentifier(rawTableToken);
+          if (!tableName) {
+            continue;
+          }
+
+          // 查找匹配的闭合右括号
+          let depth = 0;
+          let quote = '';
+          let closeParen = -1;
+          for (let pos = openParen; pos < cleaned.length; pos += 1) {
+            const ch = cleaned[pos];
+            if (quote) {
+              if (ch === '\\' && pos + 1 < cleaned.length) {
+                pos += 1;
+                continue;
+              }
+              if (ch === quote) {
+                if (pos + 1 < cleaned.length && cleaned[pos + 1] === quote) {
+                  pos += 1;
+                  continue;
+                }
+                quote = '';
+              }
+              continue;
+            }
+            if (ch === "'" || ch === '"' || ch === '`') {
+              quote = ch;
+            } else if (ch === '(') {
+              depth += 1;
+            } else if (ch === ')') {
+              depth -= 1;
+              if (depth === 0) {
+                closeParen = pos;
+                break;
+              }
+            }
+          }
+
+          if (closeParen === -1) {
+            continue;
+          }
+
+          const body = cleaned.slice(openParen + 1, closeParen);
+          const entries = splitSqlTopLevelCommas(body);
+
+          // 收集表级单列主键与唯一索引，避免造数时产生唯一键冲突
+          const singleUniqueCols = new Set();
+          entries.forEach(function (entry) {
+            const ukMatch = entry.match(
+              /^(?:CONSTRAINT\s+\S+\s+)?(?:PRIMARY\s+KEY|UNIQUE(?:\s+KEY|\s+INDEX)?)\s*(?:[`"[\w]+\s*)?\(([^)]+)\)/i
+            );
+            if (ukMatch) {
+              const colParts = ukMatch[1].split(',');
+              if (colParts.length === 1) {
+                const colId = unquoteSqlIdentifier(colParts[0]).toLowerCase();
+                if (colId) {
+                  singleUniqueCols.add(colId);
+                }
+              }
+            }
+          });
+
+          const columns = [];
+          entries.forEach(function (entry) {
+            const col = parseSingleSqlColumn(entry);
+            if (col) {
+              if (singleUniqueCols.has(col.name.toLowerCase())) {
+                col.isUnique = true;
+              }
+              columns.push(col);
+            }
+          });
+
+          if (columns.length > 0) {
+            tables.push({
+              tableName: tableName,
+              columns: columns
+            });
+          }
+          createRegex.lastIndex = closeParen + 1;
+        }
+
+        return tables;
+      }
+
+      /**
+       * 按长度上限裁剪字符串，确保不会超出 VARCHAR(n) / CHAR(n) 列长度
+       */
+      function clampStringLength(str, maxLen) {
+        if (typeof maxLen === 'number' && maxLen > 0 && str.length > maxLen) {
+          return str.slice(0, maxLen);
+        }
+        return str;
+      }
+
+      /**
+       * 根据解析出的 SQL 列类型与字段名语义生成单列测试值
+       */
+      function generateValueForDdlColumn(col, rowIndex, ctx) {
+        const lowerName = col.name.toLowerCase();
+        const t = col.baseType;
+        const maxLen = col.lengthLimit;
+
+        if (col.isAutoIncrement) {
+          return rowIndex + 1;
+        }
+
+        if ((t === 'ENUM' || t === 'SET') && col.enumOptions && col.enumOptions.length > 0) {
+          return pickRandom(col.enumOptions);
+        }
+
+        // 布尔类型
+        if (t === 'BOOLEAN' || t === 'BOOL') {
+          return randomInt(2) === 1;
+        }
+        if (t === 'BIT') {
+          return randomInt(2);
+        }
+
+        // 整数类型（结合列名语义控制合理数值区间）
+        if (
+          t === 'TINYINT' ||
+          t === 'SMALLINT' ||
+          t === 'MEDIUMINT' ||
+          t === 'INT' ||
+          t === 'INTEGER' ||
+          t === 'BIGINT' ||
+          t === 'INT2' ||
+          t === 'INT4' ||
+          t === 'INT8'
+        ) {
+          if ((t === 'TINYINT' && maxLen === 1) || /^(?:is_|has_|can_|enable|deleted)/.test(lowerName)) {
+            return randomInt(2);
+          }
+          if (/age/.test(lowerName)) {
+            return 18 + randomInt(43);
+          }
+          if (/status|state|type|level|flag|gender|sex/.test(lowerName)) {
+            return randomInt(3);
+          }
+          if (col.isUnique) {
+            return 1001 + rowIndex;
+          }
+          if (t === 'TINYINT') {
+            return 1 + randomInt(99);
+          }
+          if (t === 'SMALLINT' || t === 'INT2') {
+            return 1 + randomInt(3000);
+          }
+          if (/(?:^|_)id$/.test(lowerName)) {
+            return 1000 + randomInt(9000);
+          }
+          return 1 + randomInt(1000);
+        }
+
+        // 小数与浮点类型（严格遵守 DECIMAL(p, s) 的整数位与小数位上限）
+        if (t === 'DECIMAL' || t === 'NUMERIC' || t === 'FLOAT' || t === 'DOUBLE' || t === 'REAL') {
+          const scale = typeof col.numScale === 'number' ? Math.min(6, Math.max(0, col.numScale)) : 2;
+          const precision = typeof col.numPrecision === 'number' ? col.numPrecision : 10;
+          const intDigits = Math.max(0, precision - scale);
+          const maxIntVal = intDigits === 0 ? 0 : Math.min(9999, Math.pow(10, Math.min(4, intDigits)) - 1);
+          const rawNum = Math.random() * Math.max(1, maxIntVal);
+          const fixed = Number(rawNum.toFixed(scale));
+          return fixed > maxIntVal ? Number(maxIntVal.toFixed(scale)) : fixed;
+        }
+
+        // 日期时间类型
+        if (t === 'DATE') {
+          return formatLocalDate(generateRandomRecentDateObj(), ' ').slice(0, 10);
+        }
+        if (t === 'DATETIME' || t === 'TIMESTAMP' || t === 'TIMESTAMPTZ') {
+          return formatLocalDate(generateRandomRecentDateObj(), ' ');
+        }
+        if (t === 'TIME') {
+          return formatLocalDate(generateRandomRecentDateObj(), ' ').slice(11);
+        }
+        if (t === 'YEAR') {
+          return 2020 + randomInt(8);
+        }
+
+        // JSON / UUID 原生列类型
+        if (t === 'JSON' || t === 'JSONB') {
+          return JSON.stringify({ seq: rowIndex + 1, tag: 'mock' });
+        }
+        if (t === 'UUID') {
+          return generateUniqueUuidV4(ctx.usedUuids);
+        }
+
+        // 字符串与文本类：按字段名语义匹配常见业务规则，同时遵守列长度约束
+        const colUniqueSet = col.isUnique ? ctx.getColSet(col.name) : null;
+
+        for (let attempt = 0; attempt < 20; attempt += 1) {
+          let candidate = '';
+
+          if (/uuid|guid/.test(lowerName) && (!maxLen || maxLen >= 32)) {
+            const u = generateUniqueUuidV4(ctx.usedUuids);
+            candidate = maxLen && maxLen < 36 ? u.replace(/-/g, '').slice(0, maxLen) : u;
+          } else if (/phone|mobile|cellphone|tel/.test(lowerName) && (!maxLen || maxLen >= 11)) {
+            candidate = generateUniquePhone(ctx.usedPhones);
+          } else if (/email|mail/.test(lowerName) && (!maxLen || maxLen >= 14)) {
+            candidate = clampStringLength(generateUniqueEmail(ctx.usedEmails), maxLen);
+          } else if (
+            /(?:order_no|order_sn|trade_no|serial_no|biz_no|(?:^|_)(?:no|sn|code)$)/.test(lowerName) &&
+            (!maxLen || maxLen >= 8)
+          ) {
+            if (!maxLen || maxLen >= 16) {
+              candidate = generateUniqueOrderNo(ctx.datePrefix, ctx.usedOrderNos);
+            } else {
+              candidate = generateRandomAlphaNum(maxLen).toUpperCase();
+            }
+          } else if (/city/.test(lowerName) && (!maxLen || maxLen >= 2)) {
+            candidate = clampStringLength(pickRandom(MOCK_CITIES), maxLen);
+          } else if (/title|product_name|goods_name|item_name|subject/.test(lowerName)) {
+            const titles = ['机械键盘', '无线鼠标', '高清显示器', '降噪耳机', '拓展坞配件', '人体工学椅'];
+            candidate = clampStringLength(pickRandom(titles) + '_' + (rowIndex + 1), maxLen);
+          } else if (/company|dept_name|department|org_name|shop_name|store_name/.test(lowerName)) {
+            const orgs = ['研发中心', '测试技术部', '质量保障部', '平台架构组', '云服务事业部'];
+            candidate = clampStringLength(pickRandom(orgs), maxLen);
+          } else if (
+            !/(?:file|table|db|schema|app|sys|role|group|menu|tag|type|ext|host|domain)_name/.test(lowerName) &&
+            /(?:(?:^|_)name$|username|nickname|creator|updater|author|operator|consignee|receiver)/.test(lowerName) &&
+            (!maxLen || maxLen >= 2)
+          ) {
+            candidate = clampStringLength(generateMockName(), maxLen);
+          } else if (/remark|desc|description|note|memo|comment|content/.test(lowerName)) {
+            const notes = ['测试生成数据', '自动化回归样本', '接口联调记录', '本地Mock样本'];
+            candidate = clampStringLength(pickRandom(notes) + '#' + (rowIndex + 1), maxLen);
+          } else if (/status|state/.test(lowerName)) {
+            candidate = clampStringLength(pickRandom(['ACTIVE', 'PENDING', 'DONE']), maxLen);
+          } else {
+            if (maxLen && maxLen <= 4) {
+              candidate = generateRandomAlphaNum(maxLen);
+            } else {
+              const baseLabel = col.name.replace(/[^a-zA-Z0-9]/g, '') || 'val';
+              const rawStr = baseLabel.slice(0, 10) + '_' + (rowIndex + 1) + '_' + generateRandomAlphaNum(4);
+              candidate = clampStringLength(rawStr, maxLen);
+            }
+          }
+
+          if (!colUniqueSet || !colUniqueSet.has(candidate)) {
+            if (colUniqueSet) {
+              colUniqueSet.add(candidate);
+            }
+            return candidate;
+          }
+        }
+
+        const fallback = clampStringLength(String(rowIndex + 1) + generateRandomAlphaNum(6), maxLen);
+        if (colUniqueSet) {
+          colUniqueSet.add(fallback);
+        }
+        return fallback;
+      }
+
+      /**
+       * 获取当前生效的建表对象
+       */
+      function getActiveParsedDdlTable() {
+        if (mockParsedTables.length === 0) {
+          return null;
+        }
+        return mockParsedTables[mockActiveTableIndex] || mockParsedTables[0];
+      }
+
+      /**
+       * 根据「跳过自增列」开关返回当前参与造数的建表列定义列表
+       */
+      function getActiveDdlColumns(tableObj) {
+        if (!tableObj) {
+          return [];
+        }
+        const skipAuto = mockDdlSkipAutoinc.checked;
+        return tableObj.columns.filter(function (c) {
+          return !(skipAuto && c.isAutoIncrement);
+        });
+      }
+
+      /**
+       * 渲染已解析的建表字段预览标签
+       */
+      function renderDdlSummaryUI() {
+        const tableObj = getActiveParsedDdlTable();
+        if (!tableObj) {
+          mockDdlSummary.hidden = true;
+          mockDdlTableSelectWrap.hidden = true;
+          return;
+        }
+
+        if (mockParsedTables.length > 1) {
+          mockDdlTableSelectWrap.hidden = false;
+          mockDdlTableSelect.textContent = '';
+          mockParsedTables.forEach(function (tbl, idx) {
+            const opt = document.createElement('option');
+            opt.value = String(idx);
+            opt.textContent = tbl.tableName + ' (' + tbl.columns.length + ' 列)';
+            opt.selected = idx === mockActiveTableIndex;
+            mockDdlTableSelect.appendChild(opt);
+          });
+        } else {
+          mockDdlTableSelectWrap.hidden = true;
+        }
+
+        const activeCols = getActiveDdlColumns(tableObj);
+        const skippedCount = tableObj.columns.length - activeCols.length;
+        mockDdlSummaryHead.textContent =
+          '已识别表「' +
+          tableObj.tableName +
+          '」· 共 ' +
+          activeCols.length +
+          ' 个字段参与全量造数' +
+          (skippedCount > 0 ? '（已跳过 ' + skippedCount + ' 个自增列）' : '');
+
+        mockDdlColsEl.textContent = '';
+        tableObj.columns.forEach(function (col) {
+          const skipped = mockDdlSkipAutoinc.checked && col.isAutoIncrement;
+          const tag = document.createElement('span');
+          tag.className = 'mock-ddl-col-tag' + (skipped ? ' is-skipped' : '');
+
+          const nameEl = document.createElement('span');
+          nameEl.textContent = col.name;
+          tag.appendChild(nameEl);
+
+          const typeEl = document.createElement('span');
+          typeEl.className = 'mock-ddl-col-type';
+          typeEl.textContent = col.displayType + (col.isAutoIncrement ? ' · 自增' : '');
+          tag.appendChild(typeEl);
+
+          mockDdlColsEl.appendChild(tag);
+        });
+
+        mockDdlSummary.hidden = false;
+      }
+
+      /**
+       * 解析输入框中的 SQL 建表语句并同步表名与默认 SQL INSERT 格式
+       */
+      function applyDdlParse(switchFormatToSql) {
+        const rawSql = mockDdlInput.value.trim();
+        if (!rawSql) {
+          mockParsedTables = [];
+          mockLastParsedDdlText = '';
+          renderDdlSummaryUI();
+          setStatus(mockStatus, 'error', '请先上传 .sql 建表文件或粘贴 CREATE TABLE 建表语句');
+          return false;
+        }
+
+        const tables = parseCreateTableStatements(rawSql);
+        if (tables.length === 0) {
+          mockParsedTables = [];
+          mockLastParsedDdlText = '';
+          renderDdlSummaryUI();
+          setStatus(
+            mockStatus,
+            'error',
+            '未能从输入内容中识别到有效的 CREATE TABLE 建表语句，请检查 SQL 语法'
+          );
+          return false;
+        }
+
+        mockParsedTables = tables;
+        mockActiveTableIndex = 0;
+        mockLastParsedDdlText = rawSql;
+
+        const firstTable = tables[0];
+        mockTableNameInput.value = firstTable.tableName;
+        if (switchFormatToSql) {
+          setSelectedMockFormat('sql');
+        }
+        renderDdlSummaryUI();
+
+        const activeCols = getActiveDdlColumns(firstTable);
+        setStatus(
+          mockStatus,
+          'success',
+          '成功解析表「' +
+            firstTable.tableName +
+            '」（共 ' +
+            activeCols.length +
+            ' 个造数字段），点击「生成」即可生成全字段数据。'
+        );
+        return true;
+      }
+
+      mockBtnUploadDdl.addEventListener('click', function () {
+        mockDdlFileInput.value = '';
+        mockDdlFileInput.click();
+      });
+
+      mockDdlFileInput.addEventListener('change', function () {
+        const file = mockDdlFileInput.files && mockDdlFileInput.files[0];
+        if (!file) {
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function () {
+          mockDdlInput.value = typeof reader.result === 'string' ? reader.result : '';
+          mockSourceDdlRadio.checked = true;
+          updateMockSourceModeUI();
+          if (applyDdlParse(true)) {
+            showToast('已加载建表文件 ' + file.name);
+          }
+        };
+        reader.onerror = function () {
+          setStatus(mockStatus, 'error', '读取本地文件失败，请重试或直接粘贴 SQL 文本');
+        };
+        reader.readAsText(file, 'UTF-8');
+      });
+
+      mockBtnParseDdl.addEventListener('click', function () {
+        applyDdlParse(true);
+      });
+
+      mockBtnDdlSample.addEventListener('click', function () {
+        mockDdlInput.value = MOCK_SAMPLE_DDL;
+        applyDdlParse(true);
+      });
+
+      mockDdlTableSelect.addEventListener('change', function () {
+        mockActiveTableIndex = Number(mockDdlTableSelect.value) || 0;
+        const tbl = getActiveParsedDdlTable();
+        if (tbl) {
+          mockTableNameInput.value = tbl.tableName;
+        }
+        renderDdlSummaryUI();
+        if (mockOutput.value && getMockSourceMode() === 'ddl') {
+          runMockGeneration(false);
+        }
+      });
+
+      mockDdlSkipAutoinc.addEventListener('change', function () {
+        renderDdlSummaryUI();
+        if (mockOutput.value && getMockSourceMode() === 'ddl') {
+          runMockGeneration(false);
+        }
+      });
+
+      mockBtnClearDdl.addEventListener('click', function () {
+        mockDdlInput.value = '';
+        mockDdlFileInput.value = '';
+        mockParsedTables = [];
+        mockActiveTableIndex = 0;
+        mockLastParsedDdlText = '';
+        renderDdlSummaryUI();
+        setStatus(mockStatus, 'info', '已清空建表语句；可重新上传/粘贴，或切回「勾选 / 自定义字段」模式。');
+      });
+
+      /* ----- 组装当前造数规格与记录生成 ----- */
+
+      /**
+       * 获取手动模式下的全部已勾选字段描述（固定字段在前，自定义字段在后）
+       */
+      function getSelectedManualFieldDescriptors() {
+        const descriptors = [];
+        for (let i = 0; i < mockFieldCheckboxes.length; i += 1) {
+          if (mockFieldCheckboxes[i].el.checked) {
+            descriptors.push({
+              kind: 'preset',
+              key: mockFieldCheckboxes[i].key
+            });
+          }
+        }
+        for (let i = 0; i < mockCustomFields.length; i += 1) {
+          if (mockCustomFields[i].checked) {
+            descriptors.push({
+              kind: 'custom',
+              key: mockCustomFields[i].key,
+              customDef: mockCustomFields[i]
+            });
+          }
+        }
+        return descriptors;
+      }
+
+      /**
+       * 计算当前字段集合签名，用于判断切换格式时能否直接复用上一批数据
+       */
+      function computeCurrentFieldSignature() {
+        if (getMockSourceMode() === 'ddl') {
+          const rawTrim = mockDdlInput.value.trim();
+          if (!rawTrim || rawTrim !== mockLastParsedDdlText) {
+            return '';
+          }
+          const tbl = getActiveParsedDdlTable();
+          if (!tbl) {
+            return '';
+          }
+          const cols = getActiveDdlColumns(tbl).map(function (c) {
+            return c.name + ':' + c.displayType;
+          });
+          return 'ddl|' + tbl.tableName + '|' + cols.join(',');
+        }
+        const manual = getSelectedManualFieldDescriptors().map(function (d) {
+          return d.kind === 'custom'
+            ? 'c:' + d.key + ':' + d.customDef.summary
+            : 'p:' + d.key;
+        });
+        return 'manual|' + manual.join(',');
+      }
+
+      /**
+       * 按手动模式（预置 + 自定义字段）构造记录
+       */
+      function buildManualMockRecords(count, descriptors) {
         const usedPhones = new Set();
         const usedEmails = new Set();
         const usedOrderNos = new Set();
@@ -2636,9 +4180,12 @@
         const records = [];
         for (let r = 0; r < count; r += 1) {
           const row = {};
-          for (let f = 0; f < fields.length; f += 1) {
-            const key = fields[f];
-            if (key === 'name') {
+          for (let f = 0; f < descriptors.length; f += 1) {
+            const desc = descriptors[f];
+            const key = desc.key;
+            if (desc.kind === 'custom') {
+              row[key] = generateCustomFieldValue(desc.customDef);
+            } else if (key === 'name') {
               row.name = generateMockName();
             } else if (key === 'phone') {
               row.phone = generateUniquePhone(usedPhones);
@@ -2660,11 +4207,48 @@
       }
 
       /**
-       * SQL 单值格式化：age 输出纯数字不加引号，字符串用单引号包裹并转义内部单引号为两个单引号
+       * 按建表语句全部有效列构造记录
        */
-      function formatSqlLiteral(fieldKey, value) {
-        if (fieldKey === 'age' && typeof value === 'number') {
+      function buildDdlMockRecords(count, ddlColumns) {
+        const colUniqueSets = {};
+        const ctx = {
+          usedPhones: new Set(),
+          usedEmails: new Set(),
+          usedOrderNos: new Set(),
+          usedUuids: new Set(),
+          datePrefix: getLocalYyyyMmDd(),
+          getColSet: function (colName) {
+            if (!colUniqueSets[colName]) {
+              colUniqueSets[colName] = new Set();
+            }
+            return colUniqueSets[colName];
+          }
+        };
+
+        const records = [];
+        for (let r = 0; r < count; r += 1) {
+          const row = {};
+          for (let c = 0; c < ddlColumns.length; c += 1) {
+            const col = ddlColumns[c];
+            row[col.name] = generateValueForDdlColumn(col, r, ctx);
+          }
+          records.push(row);
+        }
+        return records;
+      }
+
+      /**
+       * SQL 字面量格式化：数值与布尔不加引号，字符串用单引号包裹并转义内部单引号为两个单引号
+       */
+      function formatSqlLiteral(value) {
+        if (typeof value === 'number' && Number.isFinite(value)) {
           return String(value);
+        }
+        if (typeof value === 'boolean') {
+          return value ? 'TRUE' : 'FALSE';
+        }
+        if (value === null || value === undefined) {
+          return 'NULL';
         }
         return "'" + String(value).replace(/'/g, "''") + "'";
       }
@@ -2683,15 +4267,15 @@
       /**
        * 将记录数组按指定格式（json / sql / csv）序列化为字符串
        */
-      function serializeMockRecords(records, fields, format, tableName) {
+      function serializeMockRecords(records, fieldNames, format, tableName) {
         if (format === 'json') {
           return JSON.stringify(records, null, 2);
         }
 
         if (format === 'sql') {
           const tuples = records.map(function (row) {
-            const literals = fields.map(function (key) {
-              return formatSqlLiteral(key, row[key]);
+            const literals = fieldNames.map(function (key) {
+              return formatSqlLiteral(row[key]);
             });
             return '  (' + literals.join(', ') + ')';
           });
@@ -2699,18 +4283,18 @@
             'INSERT INTO ' +
             tableName +
             ' (' +
-            fields.join(', ') +
+            fieldNames.join(', ') +
             ') VALUES\n' +
             tuples.join(',\n') +
             ';'
           );
         }
 
-        // CSV：首行英文表头，之后每行一条记录，末尾不加多余空行
-        const lines = [fields.join(',')];
+        // CSV：首行字段表头，之后每行一条记录，末尾不加多余空行
+        const lines = [fieldNames.join(',')];
         for (let i = 0; i < records.length; i += 1) {
           const row = records[i];
-          const cells = fields.map(function (key) {
+          const cells = fieldNames.map(function (key) {
             return formatCsvCell(row[key]);
           });
           lines.push(cells.join(','));
@@ -2718,27 +4302,15 @@
         return lines.join('\n');
       }
 
-      function isSameFieldList(listA, listB) {
-        if (!listA || !listB || listA.length !== listB.length) {
-          return false;
-        }
-        for (let i = 0; i < listA.length; i += 1) {
-          if (listA[i] !== listB[i]) {
-            return false;
-          }
-        }
-        return true;
-      }
-
       /**
-       * 同步 SQL 表名输入框的显隐状态；若已有当前字段对应的生成结果则即时联动刷新输出格式
+       * 同步 SQL 表名输入框显隐；若已有当前字段签名对应的结果则即时联动刷新输出格式
        */
       function handleMockFormatOrTableUpdate() {
         const format = getSelectedMockFormat();
         mockTableWrap.hidden = format !== 'sql';
 
-        const currentFields = getSelectedMockFields();
-        if (!mockLastRows || !isSameFieldList(currentFields, mockLastFields)) {
+        const sig = computeCurrentFieldSignature();
+        if (!mockLastRows || !mockLastFieldNames || !sig || sig !== mockLastFieldSignature) {
           return;
         }
 
@@ -2749,7 +4321,7 @@
           return;
         }
 
-        mockOutput.value = serializeMockRecords(mockLastRows, mockLastFields, format, tableName);
+        mockOutput.value = serializeMockRecords(mockLastRows, mockLastFieldNames, format, tableName);
         const formatLabel = format === 'json' ? 'JSON' : format === 'sql' ? 'SQL' : 'CSV';
         setStatus(
           mockStatus,
@@ -2769,15 +4341,52 @@
       });
 
       /**
-       * 校验配置并执行新一批随机造数
+       * 校验配置并执行随机造数（支持手动勾选/自定义模式 与 SQL 建表全字段模式）
        */
       function runMockGeneration(ensureDifferentFromPrevious) {
-        const fields = getSelectedMockFields();
-        if (fields.length === 0) {
-          mockOutput.value = '';
-          mockLastRows = null;
-          setStatus(mockStatus, 'error', '请至少勾选一个需要生成的字段');
-          return;
+        const mode = getMockSourceMode();
+        let fieldNames = [];
+        let manualDescriptors = null;
+        let ddlColumns = null;
+
+        if (mode === 'ddl') {
+          const rawDdl = mockDdlInput.value.trim();
+          if (!rawDdl) {
+            mockOutput.value = '';
+            mockLastRows = null;
+            setStatus(mockStatus, 'error', '请先上传 .sql 建表文件或粘贴 CREATE TABLE 建表语句');
+            return;
+          }
+          // 若粘贴后尚未点解析，或文本已修改，自动重新解析
+          if (mockParsedTables.length === 0 || rawDdl !== mockLastParsedDdlText) {
+            if (!applyDdlParse(false)) {
+              mockOutput.value = '';
+              mockLastRows = null;
+              return;
+            }
+          }
+          const activeTable = getActiveParsedDdlTable();
+          ddlColumns = getActiveDdlColumns(activeTable);
+          if (ddlColumns.length === 0) {
+            mockOutput.value = '';
+            mockLastRows = null;
+            setStatus(mockStatus, 'error', '当前建表语句没有可生成的列（可能全部列被跳过）');
+            return;
+          }
+          fieldNames = ddlColumns.map(function (c) {
+            return c.name;
+          });
+        } else {
+          manualDescriptors = getSelectedManualFieldDescriptors();
+          if (manualDescriptors.length === 0) {
+            mockOutput.value = '';
+            mockLastRows = null;
+            setStatus(mockStatus, 'error', '请至少勾选或添加一个需要生成的字段');
+            return;
+          }
+          fieldNames = manualDescriptors.map(function (d) {
+            return d.key;
+          });
         }
 
         const rawCount = mockCountInput.value.trim();
@@ -2831,29 +4440,34 @@
         const maxAttempts = ensureDifferentFromPrevious && prevText ? 6 : 1;
 
         for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-          records = buildMockRecords(count, fields);
-          formatted = serializeMockRecords(records, fields, format, tableName);
+          records =
+            mode === 'ddl'
+              ? buildDdlMockRecords(count, ddlColumns)
+              : buildManualMockRecords(count, manualDescriptors);
+          formatted = serializeMockRecords(records, fieldNames, format, tableName);
           if (!ensureDifferentFromPrevious || formatted !== prevText) {
             break;
           }
         }
 
         mockLastRows = records;
-        mockLastFields = fields.slice();
+        mockLastFieldNames = fieldNames.slice();
+        mockLastFieldSignature = computeCurrentFieldSignature();
         mockOutput.value = formatted;
 
         const formatLabel = format === 'json' ? 'JSON' : format === 'sql' ? 'SQL INSERT' : 'CSV';
+        const modeTag = mode === 'ddl' ? '建表全字段' : '共 ' + fieldNames.length + ' 个字段';
         if (clampHint) {
           setStatus(
             mockStatus,
             'info',
-            clampHint + ' · 已生成 ' + count + ' 条 ' + formatLabel + ' 数据'
+            clampHint + ' · 已生成 ' + count + ' 条 ' + formatLabel + ' 数据（' + modeTag + '）'
           );
         } else {
           setStatus(
             mockStatus,
             'success',
-            '生成成功 · 共 ' + count + ' 条 ' + formatLabel + ' 数据（' + fields.length + ' 个字段）'
+            '生成成功 · 共 ' + count + ' 条 ' + formatLabel + ' 数据（' + modeTag + '，' + fieldNames.length + ' 列）'
           );
         }
       }
@@ -2914,10 +4528,10 @@
         };
 
         const rawTable = mockTableNameInput.value.trim();
-        const safeBaseName =
-          format === 'sql' && rawTable
-            ? rawTable.replace(/[^a-zA-Z0-9_-]/g, '_') || 'mock_data'
-            : 'mock_data';
+        const useTableBase = (format === 'sql' || getMockSourceMode() === 'ddl') && rawTable;
+        const safeBaseName = useTableBase
+          ? rawTable.replace(/[^a-zA-Z0-9_-]/g, '_') || 'mock_data'
+          : 'mock_data';
         const filename = safeBaseName + '.' + extMap[format];
 
         const link = document.createElement('a');
