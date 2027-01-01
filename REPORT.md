@@ -7,7 +7,7 @@
 | 第一轮 | `7089986`（`70899867c7cac964777a4602ef186b8f22abafa4`） | `feat: page skeleton and JSON tool (format + diff)` | 初始化 Git 仓库并提交页面骨架与 JSON 工具 |
 | 第二轮 | `c0cc228`（`c0cc2284fd9359e3dd33dc4739aa3ef9e6049598`） | `feat: timestamp converter` | 实现时间戳转换工具并更新工作报告（另附 `e542955` 回填哈希） |
 | 第三轮 | `de572ec`（`de572ecd436bdcd5d054c3399dad1153cc333f3b`） | `feat: mock data generator` | 实现 Mock 造数工具并更新工作报告（另附 `bdf8220` 回填哈希） |
-| 扩展优化 | `PENDING_OPT_HASH` | `feat: support custom mock fields and SQL DDL table import` | Mock 造数新增自定义字段与 SQL 建表语句全字段造数（哈希回填见下条 `docs:` 提交） |
+| 扩展优化 | `3cf9932`（`3cf9932919228938d664a6b7b8ce7e6050d60436`） | `feat: support custom mock fields and SQL DDL table import` | Mock 造数新增自定义字段与 SQL 建表语句全字段造数（哈希回填见下条 `docs:` 提交） |
 
 ---
 
