@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>测试工具箱 · TestBox</title>
+  <style>
+    /* ===== 颜色与基础变量 ===== */
+    :root {
+      color-scheme: dark;
+      /* 背景层级 */
+      --bg-base: #0d1117;
+      --bg-sidebar: #11161d;
+      --bg-panel: #161c24;
+      --bg-input: #0f141b;
+      --bg-hover: #1e2733;
+      --bg-active: #152833;
+
+      /* 边框 */
+      --border-default: #26303d;
+      --border-strong: #364557;
+      --border-focus: #22d3ee;
+
+      /* 文字 */
+      --text-primary: #e6edf3;
+      --text-secondary: #9aa7b8;
+      --text-muted: #6c7a8c;
+      --text-on-accent: #062026;
+
+      /* 青色强调色 */
+      --accent: #22d3ee;
+      --accent-hover: #38e0f8;
+      --accent-active: #06b6d4;
+      --accent-soft: rgba(34, 211, 238, 0.14);
+
+      /* 状态色 */
+      --success-text: #4ade80;
+      --success-bg: rgba(34, 197, 94, 0.12);
+      --success-border: rgba(74, 222, 128, 0.35);
+
+      --error-text: #f87171;
+      --error-bg: rgba(239, 68, 68, 0.12);
+      --error-border: rgba(248, 113, 113, 0.35);
+
+      --warn-text: #facc15;
+      --warn-bg: rgba(234, 179, 8, 0.12);
+      --warn-border: rgba(250, 204, 21, 0.35);
+
+      /* 危险按钮色 */
+      --danger-text: #fca5a5;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --danger-bg-hover: rgba(239, 68, 68, 0.24);
+      --danger-border: rgba(248, 113, 113, 0.4);
+
+      /* 差异类型颜色（新增绿 / 删除红 / 变更黄） */
+      --diff-add-text: #4ade80;
+      --diff-add-bg: rgba(34, 197, 94, 0.10);
+      --diff-add-badge-bg: rgba(34, 197, 94, 0.18);
+
+      --diff-remove-text: #f87171;
+      --diff-remove-bg: rgba(239, 68, 68, 0.10);
+      --diff-remove-badge-bg: rgba(239, 68, 68, 0.18);
+
+      --diff-change-text: #facc15;
+      --diff-change-bg: rgba(234, 179, 8, 0.10);
+      --diff-change-badge-bg: rgba(234, 179, 8, 0.18);
+
+      /* 字体与圆角 */
+      --font-sans: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, Monaco, "Liberation Mono", "Courier New", monospace;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
+      --sidebar-width: 200px;
+    }
+
+    /* ===== 布局 ===== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      flex: 0 0 var(--sidebar-width);
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border-default);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      user-select: none;
+    }
+
+    .sidebar-brand {
+      padding: 20px 18px 16px;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .sidebar-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.5px;
+    }
+
+    .sidebar-subtitle {
+      margin: 2px 0 0;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--accent);
+      letter-spacing: 0.8px;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-item.is-active {
+      background-color: var(--bg-active);
+      color: var(--accent);
+      border-color: rgba(34, 211, 238, 0.35);
+      font-weight: 600;
+    }
+
+    .nav-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--text-muted);
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-item.is-active .nav-dot {
+      background-color: var(--accent);
+    }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border-default);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 24px 28px;
+      overflow-y: auto;
+    }
+
+    .tool-panel {
+      display: none;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .tool-panel.is-active {
+      display: block;
+    }
+
+    .panel-header {
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .panel-desc {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .panel-card {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    /* ===== 通用组件 ===== */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:hover {
+      background-color: #263242;
+      border-color: #4b5d73;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--text-on-accent);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      background-color: var(--accent-active);
+      border-color: var(--accent-active);
+    }
+
+    .btn-danger {
+      background-color: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .btn-danger:hover {
+      background-color: var(--danger-bg-hover);
+      border-color: var(--error-text);
+      color: #fecaca;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .code-textarea {
+      width: 100%;
+      min-height: 380px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      resize: vertical;
+      tab-size: 2;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .code-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .code-textarea:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.15);
+    }
+
+    .code-textarea[readonly] {
+      background-color: #0c1016;
+      color: #dce6f0;
+    }
+
+    .status-bar {
+      min-height: 38px;
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      background-color: var(--bg-input);
+      color: var(--text-muted);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .status-bar.is-success {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .status-bar.is-error {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .status-bar.is-info {
+      background-color: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 1000;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background-color: #16262e;
+      border: 1px solid var(--accent);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== JSON 工具 ===== */
+    .json-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-default);
+      gap: 4px;
+    }
+
+    .mode-tab {
+      padding: 6px 18px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .mode-tab.is-active {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .json-mode-view {
+      display: none;
+    }
+
+    .json-mode-view.is-active {
+      display: block;
+    }
+
+    .json-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .json-split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .json-diff-grid .code-textarea {
+      min-height: 260px;
+    }
+
+    .json-diff-result {
+      margin-top: 16px;
+    }
+
+    .diff-empty-match {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .diff-summary {
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-default);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .diff-count-add {
+      color: var(--diff-add-text);
+    }
+
+    .diff-count-remove {
+      color: var(--diff-remove-text);
+    }
+
+    .diff-count-change {
+      color: var(--diff-change-text);
+    }
+
+    .diff-table-wrap {
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      background-color: var(--bg-input);
+    }
+
+    .diff-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 13px;
+    }
+
+    .diff-table th {
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: #131922;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .diff-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-default);
+      vertical-align: top;
+      word-break: break-word;
+    }
+
+    .diff-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .diff-col-path {
+      width: 28%;
+    }
+
+    .diff-col-type {
+      width: 10%;
+      min-width: 74px;
+    }
+
+    .diff-col-val {
+      width: 31%;
+    }
+
+    .diff-row-added {
+      background-color: var(--diff-add-bg);
+    }
+
+    .diff-row-removed {
+      background-color: var(--diff-remove-bg);
+    }
+
+    .diff-row-changed {
+      background-color: var(--diff-change-bg);
+    }
+
+    .diff-path {
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+      font-size: 12.5px;
+    }
+
+    .diff-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .diff-badge-added {
+      background-color: var(--diff-add-badge-bg);
+      color: var(--diff-add-text);
+    }
+
+    .diff-badge-removed {
+      background-color: var(--diff-remove-badge-bg);
+      color: var(--diff-remove-text);
+    }
+
+    .diff-badge-changed {
+      background-color: var(--diff-change-badge-bg);
+      color: var(--diff-change-text);
+    }
+
+    .diff-val-code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .diff-val-empty {
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    /* ===== 占位工具面板（时间戳转换 / Mock 造数） ===== */
+    .placeholder-box {
+      padding: 64px 24px;
+      text-align: center;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-input);
+      color: var(--text-secondary);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 960px) {
+      .json-split-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .code-textarea {
+        min-height: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 左侧固定侧边栏 -->
+    <aside class="sidebar" aria-label="工具导航">
+      <div class="sidebar-brand">
+        <h1 class="sidebar-title">测试工具箱</h1>
+        <p class="sidebar-subtitle">TestBox</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item is-active" id="nav-json" data-target="json-panel" aria-current="page">
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span>JSON 工具</span>
+        </button>
+        <button type="button" class="nav-item" id="nav-ts" data-target="ts-panel">
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span>时间戳转换</span>
+        </button>
+        <button type="button" class="nav-item" id="nav-mock" data-target="mock-panel">
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span>Mock 造数</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">纯本地运行 · 数据不上传</div>
+    </aside>
+
+    <!-- 右侧主区域 -->
+    <main class="main-content">
+      <!-- 工具一：JSON 工具 -->
+      <section class="tool-panel is-active" id="json-panel" aria-label="JSON 工具">
+        <header class="panel-header">
+          <h2 class="panel-title">JSON 工具</h2>
+          <p class="panel-desc">支持本地 JSON 格式化、压缩、语法校验，以及两份 JSON 的递归结构对比。</p>
+        </header>
+
+        <div class="panel-card">
+          <div class="json-mode-bar">
+            <div class="mode-tabs" role="tablist" aria-label="JSON 工具模式">
+              <button type="button" class="mode-tab is-active" id="json-tab-format" role="tab" aria-selected="true" data-mode="format">格式化</button>
+              <button type="button" class="mode-tab" id="json-tab-diff" role="tab" aria-selected="false" data-mode="diff">对比</button>
+            </div>
+          </div>
+
+          <!-- 模式 1：格式化 -->
+          <div class="json-mode-view is-active" id="json-format-view" role="tabpanel" aria-labelledby="json-tab-format">
+            <div class="json-toolbar">
+              <div class="btn-group">
+                <button type="button" class="btn btn-primary" id="json-btn-format">格式化</button>
+                <button type="button" class="btn" id="json-btn-minify">压缩</button>
+                <button type="button" class="btn" id="json-btn-validate">校验</button>
+                <button type="button" class="btn" id="json-btn-sample">填入示例</button>
+                <button type="button" class="btn" id="json-btn-copy">复制结果</button>
+              </div>
+              <div class="btn-group">
+                <button type="button" class="btn btn-danger" id="json-btn-clear">清空</button>
+              </div>
+            </div>
+
+            <div class="json-split-grid">
+              <div class="field-group">
+                <label class="field-label" for="json-input">输入 JSON</label>
+                <textarea
+                  id="json-input"
+                  class="code-textarea"
+                  spellcheck="false"
+                  placeholder="在此粘贴 JSON 内容（支持按 Tab 插入两个空格）..."
+                ></textarea>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="json-output">输出结果（只读）</label>
+                <textarea
+                  id="json-output"
+                  class="code-textarea"
+                  readonly
+                  spellcheck="false"
+                  placeholder="格式化或压缩后的结果将显示在这里..."
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="status-bar" id="json-status" role="status" aria-live="polite">
+              就绪：粘贴 JSON 后点击「格式化」「压缩」或「校验」。
+            </div>
+          </div>
+
+          <!-- 模式 2：对比 -->
+          <div class="json-mode-view" id="json-diff-view" role="tabpanel" aria-labelledby="json-tab-diff">
+            <div class="json-toolbar">
+              <div class="btn-group">
+                <button type="button" class="btn btn-primary" id="json-diff-btn-compare">开始对比</button>
+                <button type="button" class="btn" id="json-diff-btn-sample">填入示例</button>
+              </div>
+              <div class="btn-group">
+                <button type="button" class="btn btn-danger" id="json-diff-btn-clear">清空</button>
+              </div>
+            </div>
+
+            <div class="json-split-grid json-diff-grid">
+              <div class="field-group">
+                <label class="field-label" for="json-diff-a">JSON A（基准）</label>
+                <textarea
+                  id="json-diff-a"
+                  class="code-textarea"
+                  spellcheck="false"
+                  placeholder="在此粘贴 JSON A..."
+                ></textarea>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="json-diff-b">JSON B（对比）</label>
+                <textarea
+                  id="json-diff-b"
+                  class="code-textarea"
+                  spellcheck="false"
+                  placeholder="在此粘贴 JSON B..."
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="status-bar" id="json-diff-status" role="status" aria-live="polite">
+              就绪：分别粘贴 JSON A 与 JSON B 后点击「开始对比」。
+            </div>
+
+            <div class="json-diff-result" id="json-diff-result"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 工具二：时间戳转换（第一轮占位） -->
+      <section class="tool-panel" id="ts-panel" aria-label="时间戳转换">
+        <header class="panel-header">
+          <h2 class="panel-title">时间戳转换</h2>
+          <p class="panel-desc">本地秒/毫秒时间戳与日期时间互转。</p>
+        </header>
+        <div class="panel-card">
+          <div class="placeholder-box" id="ts-placeholder">待开发</div>
+        </div>
+      </section>
+
+      <!-- 工具三：Mock 造数（第一轮占位） -->
+      <section class="tool-panel" id="mock-panel" aria-label="Mock 造数">
+        <header class="panel-header">
+          <h2 class="panel-title">Mock 造数</h2>
+          <p class="panel-desc">批量生成本地测试数据，支持 JSON / SQL / CSV 格式输出。</p>
+        </header>
+        <div class="panel-card">
+          <div class="placeholder-box" id="mock-placeholder">待开发</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 全局复制轻提示 -->
+  <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ===== 通用组件与页面导航 ===== */
+      const toastEl = document.getElementById('app-toast');
+      let toastTimer = null;
+
+      /**
+       * 显示轻提示，默认 1.5 秒自动消失
+       */
+      function showToast(message, durationMs) {
+        const duration = typeof durationMs === 'number' ? durationMs : 1500;
+        toastEl.textContent = message;
+        toastEl.classList.add('is-visible');
+        if (toastTimer !== null) {
+          clearTimeout(toastTimer);
+        }
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-visible');
+          toastTimer = null;
+        }, duration);
+      }
+
+      /**
+       * 复制文本到剪贴板，优先使用 Clipboard API，file:// 受限时自动降级到 execCommand
+       */
+      function copyText(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          return navigator.clipboard.writeText(text).catch(function () {
+            return fallbackCopyText(text);
+          });
+        }
+        return fallbackCopyText(text);
+      }
+
+      function fallbackCopyText(text) {
+        return new Promise(function (resolve, reject) {
+          const helper = document.createElement('textarea');
+          helper.value = text;
+          helper.setAttribute('readonly', '');
+          helper.style.position = 'fixed';
+          helper.style.top = '-9999px';
+          helper.style.left = '-9999px';
+          document.body.appendChild(helper);
+          helper.select();
+          helper.setSelectionRange(0, helper.value.length);
+          let ok = false;
+          try {
+            ok = document.execCommand('copy');
+          } catch (err) {
+            ok = false;
+          }
+          document.body.removeChild(helper);
+          if (ok) {
+            resolve();
+          } else {
+            reject(new Error('复制失败'));
+          }
+        });
+      }
+
+      /**
+       * 设置状态栏文案与配色类型（idle / success / error / info）
+       */
+      function setStatus(el, type, message) {
+        el.classList.remove('is-success', 'is-error', 'is-info');
+        if (type === 'success') {
+          el.classList.add('is-success');
+        } else if (type === 'error') {
+          el.classList.add('is-error');
+        } else if (type === 'info') {
+          el.classList.add('is-info');
+        }
+        el.textContent = message;
+      }
+
+      /**
+       * 为所有可编辑文本域绑定 Tab 键输入两个空格，避免跳出焦点
+       */
+      function bindTabIndent(textarea) {
+        textarea.addEventListener('keydown', function (event) {
+          if (
+            event.key === 'Tab' &&
+            !event.shiftKey &&
+            !event.ctrlKey &&
+            !event.metaKey &&
+            !event.altKey &&
+            !textarea.readOnly
+          ) {
+            event.preventDefault();
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const val = textarea.value;
+            textarea.value = val.slice(0, start) + '  ' + val.slice(end);
+            textarea.selectionStart = textarea.selectionEnd = start + 2;
+          }
+        });
+      }
+
+      const allTextareas = document.querySelectorAll('.code-textarea');
+      allTextareas.forEach(function (ta) {
+        bindTabIndent(ta);
+      });
+
+      /**
+       * 侧边栏导航切换面板
+       */
+      const navButtons = document.querySelectorAll('.nav-item');
+      const toolPanels = document.querySelectorAll('.tool-panel');
+
+      navButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetId = btn.getAttribute('data-target');
+          navButtons.forEach(function (item) {
+            const active = item === btn;
+            item.classList.toggle('is-active', active);
+            if (active) {
+              item.setAttribute('aria-current', 'page');
+            } else {
+              item.removeAttribute('aria-current');
+            }
+          });
+          toolPanels.forEach(function (panel) {
+            panel.classList.toggle('is-active', panel.id === targetId);
+          });
+        });
+      });
+
+      /* ===== JSON 工具 ===== */
+      const jsonTabFormat = document.getElementById('json-tab-format');
+      const jsonTabDiff = document.getElementById('json-tab-diff');
+      const jsonFormatView = document.getElementById('json-format-view');
+      const jsonDiffView = document.getElementById('json-diff-view');
+
+      const jsonInput = document.getElementById('json-input');
+      const jsonOutput = document.getElementById('json-output');
+      const jsonStatus = document.getElementById('json-status');
+      const jsonBtnFormat = document.getElementById('json-btn-format');
+      const jsonBtnMinify = document.getElementById('json-btn-minify');
+      const jsonBtnValidate = document.getElementById('json-btn-validate');
+      const jsonBtnSample = document.getElementById('json-btn-sample');
+      const jsonBtnCopy = document.getElementById('json-btn-copy');
+      const jsonBtnClear = document.getElementById('json-btn-clear');
+
+      const jsonDiffA = document.getElementById('json-diff-a');
+      const jsonDiffB = document.getElementById('json-diff-b');
+      const jsonDiffStatus = document.getElementById('json-diff-status');
+      const jsonDiffResult = document.getElementById('json-diff-result');
+      const jsonDiffBtnCompare = document.getElementById('json-diff-btn-compare');
+      const jsonDiffBtnSample = document.getElementById('json-diff-btn-sample');
+      const jsonDiffBtnClear = document.getElementById('json-diff-btn-clear');
+
+      // 格式化示例：带嵌套对象、数组、中文、数字、布尔、null 的订单类 JSON
+      const JSON_SAMPLE_ORDER = {
+        orderId: 'ORD202701010086',
+        status: '已支付',
+        paid: true,
+        isVip: false,
+        totalAmount: 428.5,
+        couponCode: null,
+        customer: {
+          userId: 10042,
+          name: '张伟',
+          phone: '13800138000',
+          address: {
+            province: '浙江省',
+            city: '杭州市',
+            detail: '西湖区文三路 90 号'
+          }
+        },
+        items: [
+          {
+            sku: 'SKU-1001',
+            title: '机械键盘（青轴）',
+            price: 299.0,
+            quantity: 1,
+            inStock: true
+          },
+          {
+            sku: 'SKU-2045',
+            title: '静音无线鼠标',
+            price: 129.5,
+            quantity: 1,
+            inStock: true
+          }
+        ],
+        tags: ['加急发货', '电子发票'],
+        cancelReason: null
+      };
+
+      // 对比示例：覆盖新增、删除、变更（含类型变更、嵌套数组路径与 null 缺失字段）
+      const JSON_DIFF_SAMPLE_A = {
+        code: 200,
+        message: '成功',
+        data: {
+          orderId: 'ORD202701010086',
+          retryCount: 1,
+          legacyFlag: true,
+          remark: null,
+          customer: {
+            name: '张伟',
+            level: '普通会员'
+          },
+          items: [
+            {
+              sku: 'SKU-1001',
+              title: '机械键盘（青轴）',
+              price: 299
+            },
+            {
+              sku: 'SKU-2045',
+              title: '静音无线鼠标',
+              price: 129.5
+            }
+          ]
+        }
+      };
+
+      const JSON_DIFF_SAMPLE_B = {
+        code: 200,
+        message: '成功',
+        data: {
+          orderId: 'ORD202701010086',
+          retryCount: '1',
+          expressNo: 'SF1029384756',
+          customer: {
+            name: '张伟',
+            level: '黄金会员',
+            points: 1280
+          },
+          items: [
+            {
+              sku: 'SKU-1001',
+              title: '机械键盘（青轴）',
+              price: 279
+            },
+            {
+              sku: 'SKU-2045',
+              title: '静音无线鼠标',
+              price: 129.5
+            },
+            {
+              sku: 'SKU-3099',
+              title: '腕托配件',
+              price: 39
+            }
+          ]
+        }
+      };
+
+      /**
+       * JSON 工具内部页签切换（格式化 / 对比）
+       */
+      function switchJsonMode(mode) {
+        const isFormat = mode === 'format';
+        jsonTabFormat.classList.toggle('is-active', isFormat);
+        jsonTabFormat.setAttribute('aria-selected', String(isFormat));
+        jsonTabDiff.classList.toggle('is-active', !isFormat);
+        jsonTabDiff.setAttribute('aria-selected', String(!isFormat));
+
+        jsonFormatView.classList.toggle('is-active', isFormat);
+        jsonDiffView.classList.toggle('is-active', !isFormat);
+      }
+
+      jsonTabFormat.addEventListener('click', function () {
+        switchJsonMode('format');
+      });
+
+      jsonTabDiff.addEventListener('click', function () {
+        switchJsonMode('diff');
+      });
+
+      /**
+       * 根据字符偏移量计算 1-based 行号与列号
+       */
+      function offsetToLineColumn(text, offset) {
+        const safeOffset = Math.max(0, Math.min(offset, text.length));
+        let line = 1;
+        let lastNewline = -1;
+        for (let i = 0; i < safeOffset; i += 1) {
+          if (text.charCodeAt(i) === 10) {
+            line += 1;
+            lastNewline = i;
+          }
+        }
+        return {
+          line: line,
+          column: safeOffset - lastNewline
+        };
+      }
+
+      /**
+       * 解析 JSON 并在失败时提取尽量明确的位置信息（行/列或字符位置）
+       */
+      function parseJsonWithError(rawText) {
+        try {
+          return {
+            ok: true,
+            value: JSON.parse(rawText)
+          };
+        } catch (err) {
+          const msg = err && err.message ? String(err.message) : '未知解析错误';
+          const lineColMatch = msg.match(/line\s+(\d+)\s+column\s+(\d+)/i);
+          const posMatch = msg.match(/position\s+(\d+)/i);
+
+          let locationHint = '';
+          if (lineColMatch) {
+            const line = Number(lineColMatch[1]);
+            const col = Number(lineColMatch[2]);
+            locationHint = posMatch
+              ? '第 ' + line + ' 行，第 ' + col + ' 列（字符位置 ' + posMatch[1] + '）'
+              : '第 ' + line + ' 行，第 ' + col + ' 列';
+          } else if (posMatch) {
+            const pos = Number(posMatch[1]);
+            const lc = offsetToLineColumn(rawText, pos);
+            locationHint = '第 ' + lc.line + ' 行，第 ' + lc.column + ' 列（字符位置 ' + pos + '）';
+          } else if (/unexpected end of json input/i.test(msg)) {
+            const endLc = offsetToLineColumn(rawText, rawText.length);
+            locationHint = '第 ' + endLc.line + ' 行，第 ' + endLc.column + ' 列（内容可能未闭合）';
+          }
+
+          const detail = locationHint
+            ? 'JSON 语法错误，位于 ' + locationHint + '：' + msg
+            : 'JSON 语法错误：' + msg;
+
+          return {
+            ok: false,
+            error: detail
+          };
+        }
+      }
+
+      // 格式化按钮：2 空格缩进，保留中文，不破坏非法输入
+      jsonBtnFormat.addEventListener('click', function () {
+        const raw = jsonInput.value;
+        if (!raw.trim()) {
+          setStatus(jsonStatus, 'info', '先粘贴 JSON 内容');
+          return;
+        }
+        const parsed = parseJsonWithError(raw);
+        if (!parsed.ok) {
+          setStatus(jsonStatus, 'error', parsed.error);
+          return;
+        }
+        const formatted = JSON.stringify(parsed.value, null, 2);
+        jsonOutput.value = formatted;
+        setStatus(jsonStatus, 'success', '合法 JSON · 共 ' + formatted.length + ' 字符');
+      });
+
+      // 压缩按钮：输出单行无多余空格版本
+      jsonBtnMinify.addEventListener('click', function () {
+        const raw = jsonInput.value;
+        if (!raw.trim()) {
+          setStatus(jsonStatus, 'info', '先粘贴 JSON 内容');
+          return;
+        }
+        const parsed = parseJsonWithError(raw);
+        if (!parsed.ok) {
+          setStatus(jsonStatus, 'error', parsed.error);
+          return;
+        }
+        const minified = JSON.stringify(parsed.value);
+        jsonOutput.value = minified;
+        setStatus(jsonStatus, 'success', '已压缩 · 合法 JSON · 共 ' + minified.length + ' 字符');
+      });
+
+      // 校验按钮：只判断合法性，不修改输出区
+      jsonBtnValidate.addEventListener('click', function () {
+        const raw = jsonInput.value;
+        if (!raw.trim()) {
+          setStatus(jsonStatus, 'info', '先粘贴 JSON 内容');
+          return;
+        }
+        const parsed = parseJsonWithError(raw);
+        if (!parsed.ok) {
+          setStatus(jsonStatus, 'error', parsed.error);
+          return;
+        }
+        setStatus(jsonStatus, 'success', '校验通过：合法 JSON · 输入共 ' + raw.length + ' 字符');
+      });
+
+      // 填入示例按钮：写入单行原始订单 JSON，方便体验格式化与校验
+      jsonBtnSample.addEventListener('click', function () {
+        jsonInput.value = JSON.stringify(JSON_SAMPLE_ORDER);
+        setStatus(jsonStatus, 'info', '已填入示例 JSON，可点击「格式化」「压缩」或「校验」。');
+      });
+
+      // 复制结果按钮
+      jsonBtnCopy.addEventListener('click', function () {
+        const outputText = jsonOutput.value;
+        if (!outputText) {
+          if (!jsonInput.value.trim()) {
+            setStatus(jsonStatus, 'info', '先粘贴 JSON 内容');
+          } else {
+            setStatus(jsonStatus, 'info', '暂无可复制的结果，请先点击「格式化」或「压缩」');
+          }
+          return;
+        }
+        copyText(outputText)
+          .then(function () {
+            showToast('已复制到剪贴板');
+          })
+          .catch(function () {
+            setStatus(jsonStatus, 'error', '复制失败，请手动选中输出区内容后按 Ctrl+C 复制');
+          });
+      });
+
+      // 清空按钮
+      jsonBtnClear.addEventListener('click', function () {
+        if (!jsonInput.value && !jsonOutput.value) {
+          setStatus(jsonStatus, 'info', '先粘贴 JSON 内容');
+          return;
+        }
+        jsonInput.value = '';
+        jsonOutput.value = '';
+        setStatus(jsonStatus, 'idle', '已清空，可粘贴新的 JSON 内容。');
+      });
+
+      /* ----- JSON 对比核心逻辑 ----- */
+      const DIFF_VALUE_MAX_LEN = 120;
+
+      /**
+       * 判断 JSON 值的精确类型（区分 null、array、object 与基础类型）
+       */
+      function getJsonType(value) {
+        if (value === null) {
+          return 'null';
+        }
+        if (Array.isArray(value)) {
+          return 'array';
+        }
+        return typeof value;
+      }
+
+      /**
+       * 拼接对象属性路径；常规键名使用点号，包含特殊字符的键名使用中括号转义
+       */
+      function joinObjectPath(parentPath, key) {
+        const simpleKey = key.length > 0 && !/[\s.[\]"]/.test(key);
+        if (simpleKey) {
+          return parentPath ? parentPath + '.' + key : key;
+        }
+        const prefix = parentPath || '$';
+        return prefix + '[' + JSON.stringify(key) + ']';
+      }
+
+      /**
+       * 拼接数组元素路径；根节点数组用 $[i]，嵌套数组用 parent[i]
+       */
+      function joinArrayPath(parentPath, index) {
+        const prefix = parentPath || '$';
+        return prefix + '[' + index + ']';
+      }
+
+      /**
+       * 递归对比两份 JSON，收集全部新增 / 删除 / 变更差异
+       * 规则：
+       * 1. 对象按 key 对比：缺失与 null 互不视作一致，缺失记为新增或删除
+       * 2. 数组按索引逐项对比：多出或缺少的索引记为新增或删除
+       * 3. 数值与字符串等类型不同（如 1 vs "1"）记为变更
+       * 4. 根节点直接差异的路径使用 "$"
+       */
+      function diffJsonValues(valA, valB, currentPath, diffs) {
+        const typeA = getJsonType(valA);
+        const typeB = getJsonType(valB);
+
+        // 双方都是对象：递归对比所有键
+        if (typeA === 'object' && typeB === 'object') {
+          const keysA = Object.keys(valA);
+          const keysB = Object.keys(valB);
+          const allKeys = keysA.slice();
+          for (let i = 0; i < keysB.length; i += 1) {
+            if (!Object.prototype.hasOwnProperty.call(valA, keysB[i])) {
+              allKeys.push(keysB[i]);
+            }
+          }
+
+          for (let i = 0; i < allKeys.length; i += 1) {
+            const key = allKeys[i];
+            const hasA = Object.prototype.hasOwnProperty.call(valA, key);
+            const hasB = Object.prototype.hasOwnProperty.call(valB, key);
+            const nextPath = joinObjectPath(currentPath, key);
+
+            if (!hasA && hasB) {
+              diffs.push({ path: nextPath, type: 'added', valB: valB[key] });
+            } else if (hasA && !hasB) {
+              diffs.push({ path: nextPath, type: 'removed', valA: valA[key] });
+            } else {
+              diffJsonValues(valA[key], valB[key], nextPath, diffs);
+            }
+          }
+          return;
+        }
+
+        // 双方都是数组：按索引递归对比
+        if (typeA === 'array' && typeB === 'array') {
+          const maxLen = Math.max(valA.length, valB.length);
+          for (let i = 0; i < maxLen; i += 1) {
+            const nextPath = joinArrayPath(currentPath, i);
+            if (i >= valA.length) {
+              diffs.push({ path: nextPath, type: 'added', valB: valB[i] });
+            } else if (i >= valB.length) {
+              diffs.push({ path: nextPath, type: 'removed', valA: valA[i] });
+            } else {
+              diffJsonValues(valA[i], valB[i], nextPath, diffs);
+            }
+          }
+          return;
+        }
+
+        // 类型不同或原始值不同：记为变更
+        if (typeA !== typeB || valA !== valB) {
+          diffs.push({
+            path: currentPath || '$',
+            type: 'changed',
+            valA: valA,
+            valB: valB
+          });
+        }
+      }
+
+      /**
+       * 将任意 JSON 值格式化为单行压缩展示文本，过长时截断并返回完整文本供悬浮提示
+       */
+      function formatDiffValue(value) {
+        const full = JSON.stringify(value);
+        if (full.length <= DIFF_VALUE_MAX_LEN) {
+          return { display: full, full: full, truncated: false };
+        }
+        return {
+          display: full.slice(0, DIFF_VALUE_MAX_LEN) + '…',
+          full: full,
+          truncated: true
+        };
+      }
+
+      /**
+       * 创建差异值单元格内容（使用 textContent 防止 HTML 注入）
+       */
+      function createValueCell(hasValue, value) {
+        const td = document.createElement('td');
+        if (!hasValue) {
+          const emptySpan = document.createElement('span');
+          emptySpan.className = 'diff-val-empty';
+          emptySpan.textContent = '—';
+          td.appendChild(emptySpan);
+          return td;
+        }
+        const formatted = formatDiffValue(value);
+        const codeSpan = document.createElement('span');
+        codeSpan.className = 'diff-val-code';
+        codeSpan.textContent = formatted.display;
+        if (formatted.truncated) {
+          codeSpan.title = formatted.full;
+        }
+        td.appendChild(codeSpan);
+        return td;
+      }
+
+      /**
+       * 渲染对比结果（完全一致文案 或 汇总行 + 差异列表）
+       */
+      function renderDiffResult(diffs) {
+        jsonDiffResult.textContent = '';
+
+        if (diffs.length === 0) {
+          const matchBox = document.createElement('div');
+          matchBox.className = 'diff-empty-match';
+          matchBox.textContent = '两个 JSON 完全一致';
+          jsonDiffResult.appendChild(matchBox);
+          return;
+        }
+
+        let addCount = 0;
+        let removeCount = 0;
+        let changeCount = 0;
+        for (let i = 0; i < diffs.length; i += 1) {
+          if (diffs[i].type === 'added') {
+            addCount += 1;
+          } else if (diffs[i].type === 'removed') {
+            removeCount += 1;
+          } else {
+            changeCount += 1;
+          }
+        }
+
+        // 顶部汇总行：共 N 处差异（新增 x / 删除 y / 变更 z）
+        const summary = document.createElement('div');
+        summary.className = 'diff-summary';
+        summary.appendChild(document.createTextNode('共 ' + diffs.length + ' 处差异（'));
+
+        const addText = document.createElement('span');
+        addText.className = 'diff-count-add';
+        addText.textContent = '新增 ' + addCount;
+        summary.appendChild(addText);
+
+        summary.appendChild(document.createTextNode(' / '));
+
+        const removeText = document.createElement('span');
+        removeText.className = 'diff-count-remove';
+        removeText.textContent = '删除 ' + removeCount;
+        summary.appendChild(removeText);
+
+        summary.appendChild(document.createTextNode(' / '));
+
+        const changeText = document.createElement('span');
+        changeText.className = 'diff-count-change';
+        changeText.textContent = '变更 ' + changeCount;
+        summary.appendChild(changeText);
+
+        summary.appendChild(document.createTextNode('）'));
+        jsonDiffResult.appendChild(summary);
+
+        // 差异明细表
+        const tableWrap = document.createElement('div');
+        tableWrap.className = 'diff-table-wrap';
+
+        const table = document.createElement('table');
+        table.className = 'diff-table';
+
+        const thead = document.createElement('thead');
+        const headRow = document.createElement('tr');
+        const headers = [
+          { text: '路径', cls: 'diff-col-path' },
+          { text: '类型', cls: 'diff-col-type' },
+          { text: 'JSON A 的值', cls: 'diff-col-val' },
+          { text: 'JSON B 的值', cls: 'diff-col-val' }
+        ];
+        headers.forEach(function (h) {
+          const th = document.createElement('th');
+          th.className = h.cls;
+          th.textContent = h.text;
+          headRow.appendChild(th);
+        });
+        thead.appendChild(headRow);
+        table.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+        const typeLabelMap = {
+          added: '新增',
+          removed: '删除',
+          changed: '变更'
+        };
+
+        diffs.forEach(function (item) {
+          const tr = document.createElement('tr');
+          tr.className = 'diff-row-' + item.type;
+
+          const pathTd = document.createElement('td');
+          const pathCode = document.createElement('span');
+          pathCode.className = 'diff-path';
+          pathCode.textContent = item.path;
+          pathTd.appendChild(pathCode);
+          tr.appendChild(pathTd);
+
+          const typeTd = document.createElement('td');
+          const badge = document.createElement('span');
+          badge.className = 'diff-badge diff-badge-' + item.type;
+          badge.textContent = typeLabelMap[item.type];
+          typeTd.appendChild(badge);
+          tr.appendChild(typeTd);
+
+          if (item.type === 'added') {
+            tr.appendChild(createValueCell(false));
+            tr.appendChild(createValueCell(true, item.valB));
+          } else if (item.type === 'removed') {
+            tr.appendChild(createValueCell(true, item.valA));
+            tr.appendChild(createValueCell(false));
+          } else {
+            tr.appendChild(createValueCell(true, item.valA));
+            tr.appendChild(createValueCell(true, item.valB));
+          }
+
+          tbody.appendChild(tr);
+        });
+
+        table.appendChild(tbody);
+        tableWrap.appendChild(table);
+        jsonDiffResult.appendChild(tableWrap);
+      }
+
+      // 开始对比按钮
+      jsonDiffBtnCompare.addEventListener('click', function () {
+        const rawA = jsonDiffA.value;
+        const rawB = jsonDiffB.value;
+
+        if (!rawA.trim() && !rawB.trim()) {
+          setStatus(jsonDiffStatus, 'info', '先粘贴 JSON A 和 JSON B 内容');
+          return;
+        }
+        if (!rawA.trim()) {
+          setStatus(jsonDiffStatus, 'info', 'JSON A 为空，请先粘贴内容');
+          return;
+        }
+        if (!rawB.trim()) {
+          setStatus(jsonDiffStatus, 'info', 'JSON B 为空，请先粘贴内容');
+          return;
+        }
+
+        const parsedA = parseJsonWithError(rawA);
+        const parsedB = parseJsonWithError(rawB);
+
+        if (!parsedA.ok || !parsedB.ok) {
+          const errors = [];
+          if (!parsedA.ok) {
+            errors.push('JSON A 解析失败：' + parsedA.error);
+          }
+          if (!parsedB.ok) {
+            errors.push('JSON B 解析失败：' + parsedB.error);
+          }
+          jsonDiffResult.textContent = '';
+          setStatus(jsonDiffStatus, 'error', errors.join('\n'));
+          return;
+        }
+
+        const diffs = [];
+        diffJsonValues(parsedA.value, parsedB.value, '', diffs);
+        renderDiffResult(diffs);
+
+        if (diffs.length === 0) {
+          setStatus(jsonDiffStatus, 'success', '对比完成：两个 JSON 完全一致');
+        } else {
+          setStatus(jsonDiffStatus, 'success', '对比完成：共发现 ' + diffs.length + ' 处差异');
+        }
+      });
+
+      // 对比模式填入示例按钮
+      jsonDiffBtnSample.addEventListener('click', function () {
+        jsonDiffA.value = JSON.stringify(JSON_DIFF_SAMPLE_A, null, 2);
+        jsonDiffB.value = JSON.stringify(JSON_DIFF_SAMPLE_B, null, 2);
+        jsonDiffResult.textContent = '';
+        setStatus(jsonDiffStatus, 'info', '已填入对比示例，点击「开始对比」查看差异。');
+      });
+
+      // 对比模式清空按钮
+      jsonDiffBtnClear.addEventListener('click', function () {
+        jsonDiffA.value = '';
+        jsonDiffB.value = '';
+        jsonDiffResult.textContent = '';
+        setStatus(jsonDiffStatus, 'idle', '已清空，可粘贴新的 JSON A 与 JSON B。');
+      });
+
+      /* ===== 时间戳转换（占位，第二轮实现） ===== */
+
+      /* ===== Mock 造数（占位，第三轮实现） ===== */
+    })();
+  </script>
+</body>
+</html>
